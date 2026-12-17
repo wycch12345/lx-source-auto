@@ -1,0 +1,31 @@
+更新时间: 2026-12-17 14:46 UTC
+
+野花:
+  国内加速1: https://ghproxy.net/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/flower.js
+  国内加速2: https://gh.llkk.cc/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/flower.js
+  原始地址: https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/flower.js
+
+Huibq:
+  国内加速1: https://ghproxy.net/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/huibq.js
+  国内加速2: https://gh.llkk.cc/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/huibq.js
+  原始地址: https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/huibq.js
+
+Fish:
+  国内加速1: https://ghproxy.net/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/fish.js
+  国内加速2: https://gh.llkk.cc/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/fish.js
+  原始地址: https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/fish.js
+
+墨澜:
+  国内加速1: https://ghproxy.net/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/molan.js
+  国内加速2: https://gh.llkk.cc/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/molan.js
+  原始地址: https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/molan.js
+
+星海:
+  国内加速1: https://ghproxy.net/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/xinghai.js
+  国内加速2: https://gh.llkk.cc/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/xinghai.js
+  原始地址: https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/xinghai.js
+
+Hei Music:
+  国内加速1: https://ghproxy.net/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/heimusic.js
+  国内加速2: https://gh.llkk.cc/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/heimusic.js
+  原始地址: https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/heimusic.js
