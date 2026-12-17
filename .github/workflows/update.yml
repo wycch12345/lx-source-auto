@@ -1,0 +1,120 @@
+name: Auto Update LX Sources
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch and validate sources
+        run: |
+          python3 - << 'PY'
+          import os, re, json, urllib.request, urllib.parse
+          from datetime import datetime, timezone
+
+          os.makedirs("sources", exist_ok=True)
+          UA = {"User-Agent": "Mozilla/5.0"}
+
+          SOURCES = [
+              ("flower", "野花", "https://raw.githubusercontent.com/pdone/lx-music-source/main/flower/latest.js"),
+              ("sixyin", "六音", "https://raw.githubusercontent.com/pdone/lx-music-source/main/sixyin/latest.js"),
+              ("huibq", "Huibq", "https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js"),
+              ("fish", "Fish", "https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js"),
+              ("molan", "墨澜", "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/molan/latest.js"),
+              ("xinghai", "星海", "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/xinghai/latest.js"),
+              ("heimusic", "Hei Music", "https://raw.githubusercontent.com/tfappstore/lx-music-source/main/heimusic/latest.js"),
+          ]
+
+          def valid(data):
+              if not data or len(data) < 100:
+                  return False
+              t = data.decode("utf-8", errors="ignore").lstrip().lower()
+              if t.startswith("<!doctype") or t.startswith("<html") or "404: not found" in t:
+                  return False
+              return True
+
+          def fetch(url):
+              req = urllib.request.Request(url, headers=UA)
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return r.status, r.read()
+
+          found = {}
+
+          # 1. 抓取固定主流音源
+          for sid, name, url in SOURCES:
+              try:
+                  st, data = fetch(url)
+                  if st == 200 and valid(data):
+                      path = f"sources/{sid}.js"
+                      with open(path, "wb") as f:
+                          f.write(data)
+                      found[sid] = (name, url, len(data))
+                      print(f"OK {name}: {len(data)} bytes")
+              except Exception as e:
+                  print(f"FAIL {name}: {e}")
+
+          # 2. 尝试从你提供的监听页抓取额外可用源
+          status_url = "https://anhe-player.loc.cc/sources/"
+          try:
+              st, raw = fetch(status_url)
+              html = raw.decode("utf-8", errors="ignore")
+              urls = set(re.findall(r'https?://[^\s"\'<>]+\.js(?:\?[^\s"\'<>]*)?', html))
+              for m in re.finditer(r'["\']([^"\']+\.js(?:\?[^"\']*)?)["\']', html):
+                  urls.add(urllib.parse.urljoin(status_url, m.group(1)))
+
+              idx = 1
+              for u in sorted(urls):
+                  if any(u == x[1] for x in SOURCES):
+                      continue
+                  try:
+                      st2, d2 = fetch(u)
+                      if st2 == 200 and valid(d2):
+                          sid = f"anhe_{idx}"
+                          path = f"sources/{sid}.js"
+                          with open(path, "wb") as f:
+                              f.write(d2)
+                          found[sid] = (f"监听页源{idx}", u, len(d2))
+                          idx += 1
+                          print(f"OK 监听页源{idx-1}: {len(d2)} bytes")
+                  except Exception:
+                      pass
+          except Exception as e:
+              print(f"WARN 监听页抓取失败: {e}")
+
+          # 3. 生成方便复制的链接文件
+          repo = os.environ.get("GITHUB_REPOSITORY", "")
+          branch = os.environ.get("GITHUB_REF_NAME", "main")
+          lines = [f"更新时间: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}", ""]
+
+          for sid, (name, url, size) in found.items():
+              raw_url = f"https://raw.githubusercontent.com/{repo}/{branch}/sources/{sid}.js"
+              lines.append(f"{name}:")
+              lines.append(f"  国内加速1: https://ghproxy.net/{raw_url}")
+              lines.append(f"  国内加速2: https://gh.llkk.cc/{raw_url}")
+              lines.append(f"  原始地址: {raw_url}")
+              lines.append("")
+
+          with open("sources/links.txt", "w", encoding="utf-8") as f:
+              f.write("\n".join(lines))
+
+          print("DONE")
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources/
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto update sources $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
