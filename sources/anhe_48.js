@@ -1,5 +1,545 @@
-/**
- * @name 野花🌷
- * @version 1
+/*!
+ * @name 𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ
+ * @author hello world
+ * @version 260925
+ * @description 每天都要开心哦,无论如何...
+ * 1004342496←有bug就说(应该没有🤓)或者催更
  */
-(function(p,O){const d={p:0xfe,O:'\x30\x78\x31\x30\x65',w:'\x30\x78\x31\x31\x63',r:0x109,g:0xc3,h:0xb6,E:0x117,u:0x112,C:'\x30\x78\x31\x30\x61',U:0xdf,T:0xe5},v=Z,w=p();while(!![]){try{const r=-parseInt(v(d.p))/(-0x15*0x121+-0x168b+0x3*0xf6b)*(-parseInt(v(d.O))/(-0x1*0xec6+0x3*-0x41f+0x1b25*0x1))+parseInt(v(d.w))/(0x1e01*0x1+0x844*0x3+-0x1*0x36ca)+parseInt(v(d.r))/(-0x25+0x7c6+-0x79d)*(parseInt(v(d.g))/(-0x422*-0x3+0x9*0x2c+0x2c9*-0x5))+-parseInt(v(d.h))/(0x10fe+0xd65*0x1+-0x1e5d*0x1)+-parseInt(v(d.E))/(-0x19*0x82+-0x4f*-0x7d+-0x3*0x89e)+parseInt(v(d.u))/(-0x1cc9+0x1746+0x2b*0x21)*(parseInt(v(d.C))/(0x1460+-0x1787+-0x66*-0x8))+-parseInt(v(d.U))/(-0x67*-0x25+-0x25e4+0x170b*0x1)*(parseInt(v(d.T))/(-0x3*0xcaa+0x1a1d+0x1b4*0x7));if(r===O)break;else w['push'](w['shift']());}catch(g){w['push'](w['shift']());}}}(R,-0x658f*-0x11+0x78e4a+-0xf38*0x71),((()=>{const Ro={p:'\x30\x78\x66\x39',O:'\x30\x78\x65\x30',w:'\x30\x78\x31\x30\x63',r:'\x30\x78\x64\x35',g:0xe6,h:'\x30\x78\x66\x37',E:'\x30\x78\x63\x35',u:'\x30\x78\x31\x30\x30',C:'\x30\x78\x66\x33',U:0xe8,T:'\x30\x78\x64\x34',z:0xe2,P:0x110,e:'\x30\x78\x31\x30\x66',L:0xd0,o:0x107,l:'\x30\x78\x65\x32',f:0x110,V:0xee,m:0xf1,j:'\x30\x78\x65\x61',c:'\x30\x78\x31\x30\x64',N:'\x30\x78\x66\x64',S:0x105,q:0xec,y:0xde,G:'\x30\x78\x31\x30\x32',F:'\x30\x78\x62\x61',K:0x118,b:'\x30\x78\x64\x31',t:'\x30\x78\x65\x34',D:0xff,Rl:0xd8,Rf:0x108,RV:0xdc,Rm:'\x30\x78\x66\x32',Rj:'\x30\x78\x63\x37',Rc:'\x30\x78\x63\x31'},RL={p:0xd7,O:'\x30\x78\x31\x30\x34',w:'\x30\x78\x66\x30',r:'\x30\x78\x66\x35',g:0xef,h:0xf2,E:'\x30\x78\x62\x64',u:'\x30\x78\x65\x66',C:0xcf,U:'\x30\x78\x63\x66',T:'\x30\x78\x66\x61',z:'\x30\x78\x31\x31\x64',P:0xdb,e:'\x30\x78\x66\x34',L:0x11a,o:'\x30\x78\x62\x66',l:0xe3,f:'\x30\x78\x31\x31\x34',V:'\x30\x78\x66\x38',m:'\x30\x78\x62\x61',j:'\x30\x78\x64\x39',c:'\x30\x78\x31\x31\x33'},RP={p:0xdd,O:'\x30\x78\x62\x62',w:0xbe},Ru={p:0xb9,O:'\x30\x78\x65\x31',w:0xbe,r:0xed,g:0xdb,h:'\x30\x78\x31\x30\x31',E:0xcd},Rh={p:0xca},Rr={p:0xd9},Rw={p:'\x30\x78\x63\x63',O:0x116,w:0xb8,r:0xc9,g:0xc4},A=Z,p={'\x64\x63\x41\x4c\x4e':function(c,N){return c(N);},'\x42\x4d\x51\x46\x62':A(Ro.p),'\x6e\x42\x66\x48\x77':function(c,N,S){return c(N,S);},'\x6e\x59\x61\x68\x77':A(Ro.O),'\x6d\x44\x42\x63\x4e':function(c,N,S,q){return c(N,S,q);},'\x66\x44\x6d\x6b\x4b':function(c,N){return c+N;},'\x62\x46\x74\x70\x48':A(Ro.w)+A(Ro.r)+A(Ro.g),'\x51\x5a\x6b\x43\x73':A(Ro.h),'\x43\x70\x6d\x41\x48':function(c,N){return c!=N;},'\x6f\x64\x79\x51\x6a':A(Ro.E),'\x67\x73\x68\x48\x57':function(c,N){return c(N);},'\x7a\x52\x4f\x4c\x41':A(Ro.u),'\x55\x6d\x58\x45\x72':function(c,N){return c(N);},'\x64\x61\x73\x53\x4a':A(Ro.C),'\x78\x67\x48\x50\x7a':function(c,N){return c(N);},'\x53\x61\x56\x6e\x77':function(c,N){return c(N);},'\x47\x49\x59\x49\x66':function(c,N,S,q){return c(N,S,q);},'\x48\x78\x73\x53\x71':function(c,N){return c!=N;},'\x4a\x73\x6f\x58\x66':A(Ro.U),'\x4b\x78\x44\x50\x78':A(Ro.T),'\x4a\x46\x67\x43\x65':function(c,N,S){return c(N,S);},'\x45\x49\x71\x61\x54':function(c,N){return c>N;},'\x4d\x6e\x50\x55\x67':function(c,N){return c(N);},'\x72\x4a\x59\x4c\x75':function(c,N){return c(N);},'\x41\x51\x49\x76\x5a':function(c,N,S){return c(N,S);},'\x50\x65\x68\x78\x62':A(Ro.z)+A(Ro.P)+A(Ro.e)+A(Ro.L)+A(Ro.o)+'\x73\x74','\x43\x69\x58\x57\x4d':A(Ro.l)+A(Ro.f)+A(Ro.V)+A(Ro.m)+A(Ro.j)+A(Ro.c),'\x4b\x48\x4d\x55\x4e':A(Ro.N)+A(Ro.S)+A(Ro.q)+A(Ro.y),'\x74\x73\x67\x6e\x64':function(c,N){return c(N);}};let {EVENT_NAMES:O,request:w,on:g,send:h,env:E,version:C,currentScriptInfo:U,utils:T}=globalThis['\x6c\x78'],z=(c,N)=>{const i=A;switch(c){case'\x74\x78':case'\x77\x79':case'\x6b\x77':return N[i(Rw.p)];case'\x6b\x67':return N[i(Rw.O)];case'\x6d\x67':return N[i(Rw.w)+'\x64'];}throw p[i(Rw.r)](Error,p[i(Rw.g)]);},P={'\x55\x73\x65\x72\x2d\x41\x67\x65\x6e\x74':A(Ro.G)+E,'\x76\x65\x72':C,'\x73\x6f\x75\x72\x63\x65\x2d\x76\x65\x72':U[A(Ro.F)]};p[A(Ro.K)](g,O[A(Ro.b)],({source:c,action:N,info:{musicInfo:S,type:q}})=>{const RE={p:'\x30\x78\x63\x65',O:0xe9,w:'\x30\x78\x64\x32',r:0x119,g:'\x30\x78\x63\x38',h:0x119,E:0xfc,u:'\x30\x78\x31\x31\x35',C:'\x30\x78\x63\x62',U:0xda,T:0xeb,z:'\x30\x78\x62\x37',P:0xe7,e:0x106},Rg={p:0xfb},J=A,y={'\x74\x53\x71\x51\x6f':function(G,F,K){const B=Z;return p[B(Rr.p)](G,F,K);},'\x65\x72\x45\x73\x57':p[J(Ru.p)],'\x78\x42\x41\x57\x4f':function(G,F,K,b){const x=J;return p[x(Rg.p)](G,F,K,b);},'\x72\x62\x72\x71\x66':function(G,F){const W=J;return p[W(Rh.p)](G,F);},'\x41\x62\x61\x63\x4a':p[J(Ru.O)],'\x4d\x76\x7a\x48\x46':p[J(Ru.w)]};if(p[J(Ru.r)](p[J(Ru.g)],N))throw p[J(Ru.h)](Error,p[J(Ru.E)]);return new Promise((G,F)=>{const Y=J;let K=Y(RE.p)+c+'\x2f'+y[Y(RE.O)](z,c,S)+'\x2f'+q;P[Y(RE.w)]=T[Y(RE.r)][Y(RE.g)+'\x67'](T[Y(RE.h)][Y(RE.E)](JSON[Y(RE.u)](K[Y(RE.C)](/(?:\d\w)+/g),null,0x216b+0x1224+-0x338e)),y[Y(RE.U)]),y[Y(RE.T)](w,y[Y(RE.z)](y[Y(RE.P)],K),{'\x6d\x65\x74\x68\x6f\x64':y[Y(RE.e)],'\x68\x65\x61\x64\x65\x72\x73':P},(b,D)=>b?F(b):0x1e52+0x2476+-0x42c8!==D[Y(0x11b)][Y(0xd6)]?F(Error(D[Y(0x11b)][Y(0xf6)])):void G(D[Y(0x11b)][Y(0x103)]));});});let L=c=>new Promise((N,S)=>{const Rz={p:'\x30\x78\x31\x31\x62',O:'\x30\x78\x63\x36',w:0xbc,r:0xbc,g:'\x30\x78\x31\x31\x31',h:'\x30\x78\x31\x31\x62',E:0xc6,u:'\x30\x78\x62\x61',C:0xc2,U:0x11b,T:'\x30\x78\x63\x36',z:0xc0},RT={p:'\x30\x78\x64\x33'},RU={p:0x10b},RC={p:'\x30\x78\x66\x32'},Q=A,q={'\x71\x57\x49\x57\x44':function(y,G){const a=Z;return p[a(RC.p)](y,G);},'\x59\x4e\x4f\x65\x45':p[Q(RP.p)],'\x77\x75\x63\x4c\x7a':function(y,G){const s=Q;return p[s(RU.p)](y,G);},'\x47\x61\x6d\x46\x4f':function(y,G){const H=Q;return p[H(RT.p)](y,G);}};p[Q(RP.O)](w,c,{'\x6d\x65\x74\x68\x6f\x64':p[Q(RP.w)]},(y,G,F)=>{const I=Q;if(y||!G[I(Rz.p)][I(Rz.O)])return q[I(Rz.w)](S,q[I(Rz.r)](Error,q[I(Rz.g)]));(F=G[I(Rz.h)][I(Rz.E)]?.[U[I(Rz.u)]])?q[I(Rz.C)](N,{'\x73':F['\x73'],'\x6d':F['\x6d'],'\x6c\x76':G[I(Rz.U)][I(Rz.O)]['\x6c\x76'],'\x6c\x75':G[I(Rz.U)][I(Rz.O)]['\x6c\x75'],'\x6c\x68':G[I(Rz.p)][I(Rz.T)]['\x6c\x68']}):q[I(Rz.z)](N,null);});}),V=[p[A(Ro.t)],p[A(Ro.D)]],j={'\x73':p[A(Ro.Rl)]};Promise[A(Ro.Rf)]([p[A(Ro.RV)](L,V[-0x1*-0x134e+0x3*-0xcdc+0x1346]),p[A(Ro.Rm)](L,V[-0x12c4+0x1e65+-0xba0])])[A(Ro.Rj)](c=>{j=c;})[A(Ro.Rc)](()=>{const k=A;if(!j||j['\x6d']&&p[k(RL.p)](T[k(RL.O)][k(RL.w)](U[k(RL.r)][k(RL.g)]()),j['\x6d']))throw p[k(RL.h)](Error,p[k(RL.E)]);let c={};for(let S of j['\x73'][k(RL.u)]()[k(RL.C)]('\x26'))c[(S=S[k(RL.U)]('\x7c'))[k(RL.T)]()]={'\x74\x79\x70\x65':p[k(RL.z)],'\x61\x63\x74\x69\x6f\x6e\x73':[p[k(RL.P)]],'\x71\x75\x61\x6c\x69\x74\x79\x73':S};const N={};N[k(RL.e)]=c,(p[k(RL.L)](h,O[k(RL.o)],N),j['\x6c\x76']&&p[k(RL.l)](p[k(RL.f)](parseInt,j['\x6c\x76']),p[k(RL.V)](parseInt,U[k(RL.m)]))&&p[k(RL.j)](h,O[k(RL.c)+'\x74'],{'\x6c\x6f\x67':j['\x6c\x75'],'\x75\x70\x64\x61\x74\x65\x55\x72\x6c':j['\x6c\x68']}));});})()));function Z(p,O){const w=R();return Z=function(r,g){r=r-(-0x914+-0xf05+0x18cf);let h=w[r];return h;},Z(p,O);}function R(){const Rl=['\x6b\x77\x7c\x31\x32\x38\x6b\x26\x77\x79','\x37\x71\x7a\x7a\x72\x4a\x64','\x43\x69\x58\x57\x4d','\x66\x69\x61\x6c\x65\x64','\x67\x73\x68\x48\x57','\x6c\x78\x2d\x6d\x75\x73\x69\x63\x2f','\x64\x61\x74\x61','\x63\x72\x79\x70\x74\x6f','\x7c\x31\x32\x38\x6b\x26\x6d\x67\x7c\x31','\x4d\x76\x7a\x48\x46','\x2d\x69\x6e\x66\x6f\x2f\x6c\x61\x74\x65','\x61\x6e\x79','\x34\x70\x7a\x65\x56\x52\x58','\x36\x30\x36\x39\x36\x31\x38\x79\x72\x43\x6a\x74\x53','\x78\x67\x48\x50\x7a','\x68\x74\x74\x70\x3a\x2f\x2f\x39\x37\x2e','\x6c\x61\x74\x65\x73\x74','\x38\x34\x32\x34\x34\x51\x55\x55\x6f\x70\x77','\x6a\x73\x2e\x6f\x72\x67\x2f\x66\x6c\x6f','\x67\x69\x73\x74\x72\x79\x2e\x6e\x70\x6d','\x59\x4e\x4f\x65\x45','\x38\x75\x47\x47\x55\x49\x51','\x75\x70\x64\x61\x74\x65\x41\x6c\x65\x72','\x4d\x6e\x50\x55\x67','\x73\x74\x72\x69\x6e\x67\x69\x66\x79','\x68\x61\x73\x68','\x34\x35\x36\x32\x35\x35\x38\x48\x4b\x44\x6f\x67\x6c','\x41\x51\x49\x76\x5a','\x62\x75\x66\x66\x65\x72','\x4a\x46\x67\x43\x65','\x62\x6f\x64\x79','\x31\x37\x34\x36\x39\x37\x32\x78\x67\x71\x46\x62\x47','\x4b\x78\x44\x50\x78','\x34\x33\x32\x36\x35\x34\x36\x4a\x75\x6a\x66\x66\x51','\x72\x62\x72\x71\x66','\x63\x6f\x70\x79\x72\x69\x67\x68\x74\x49','\x6e\x59\x61\x68\x77','\x76\x65\x72\x73\x69\x6f\x6e','\x47\x49\x59\x49\x66','\x71\x57\x49\x57\x44','\x4a\x73\x6f\x58\x66','\x51\x5a\x6b\x43\x73','\x69\x6e\x69\x74\x65\x64','\x47\x61\x6d\x46\x4f','\x66\x69\x6e\x61\x6c\x6c\x79','\x77\x75\x63\x4c\x7a','\x34\x31\x30\x34\x31\x38\x30\x66\x69\x6a\x49\x62\x41','\x42\x4d\x51\x46\x62','\x6d\x75\x73\x69\x63\x55\x72\x6c','\x76\x69\x6e\x66\x6f','\x74\x68\x65\x6e','\x62\x75\x66\x54\x6f\x53\x74\x72\x69\x6e','\x64\x63\x41\x4c\x4e','\x66\x44\x6d\x6b\x4b','\x6d\x61\x74\x63\x68','\x73\x6f\x6e\x67\x6d\x69\x64','\x7a\x52\x4f\x4c\x41','\x2f\x75\x72\x6c\x2f','\x73\x70\x6c\x69\x74','\x77\x65\x72\x2d\x73\x6f\x75\x72\x63\x65','\x72\x65\x71\x75\x65\x73\x74','\x74\x61\x67','\x53\x61\x56\x6e\x77','\x6d\x75\x73\x69\x63','\x36\x34\x2e\x33\x37\x2e\x32\x33\x35\x2f','\x63\x6f\x64\x65','\x48\x78\x73\x53\x71','\x4b\x48\x4d\x55\x4e','\x6e\x42\x66\x48\x77','\x65\x72\x45\x73\x57','\x6f\x64\x79\x51\x6a','\x74\x73\x67\x6e\x64','\x64\x61\x73\x53\x4a','\x6b\x26\x6b\x67\x7c\x31\x32\x38\x6b','\x34\x37\x30\x6a\x68\x48\x6d\x56\x4d','\x68\x65\x78','\x62\x46\x74\x70\x48','\x68\x74\x74\x70\x73\x3a\x2f\x2f\x72\x65','\x45\x49\x71\x61\x54','\x50\x65\x68\x78\x62','\x31\x31\x37\x36\x33\x34\x4b\x52\x51\x68\x46\x49','\x66\x6c\x6f\x77\x65\x72\x2f\x76\x31','\x41\x62\x61\x63\x4a','\u670d\u52a1\u5668\u5f02\u5e38','\x74\x53\x71\x51\x6f','\x75\x72\x63\x65\x2d\x69\x6e\x66\x6f\x2f','\x78\x42\x41\x57\x4f','\x32\x38\x6b\x26\x74\x78\x7c\x31\x32\x38','\x43\x70\x6d\x41\x48','\x6d\x69\x72\x72\x6f\x72\x2e\x63\x6f\x6d','\x74\x72\x69\x6d','\x6d\x64\x35','\x2f\x66\x6c\x6f\x77\x65\x72\x2d\x73\x6f','\x55\x6d\x58\x45\x72','\x46\x41\x49\x4c\x45\x44','\x73\x6f\x75\x72\x63\x65\x73','\x72\x61\x77\x53\x63\x72\x69\x70\x74','\x6d\x73\x67','\x47\x45\x54','\x72\x4a\x59\x4c\x75','\x66\x61\x69\x6c\x65\x64','\x73\x68\x69\x66\x74','\x6d\x44\x42\x63\x4e','\x66\x72\x6f\x6d'];R=function(){return Rl;};return R();}
+
+const ENABLE_CACHE = true;
+const CACHE_TTL = 20 * 60 * 1000;
+const TIMEOUT = 10000;
+const RACE_APIS = false;
+const CONFIG = {
+  kw: {
+    name: '酷我音乐',
+    apis: [
+      {
+        api: 'https://musicserver.haitangw.cc/v1/music/resolve-url',
+        idField: ['hash', 'songmid', 'rid', 'id'],
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': 'Mozilla/5.0'
+        },
+        body: { source: 'kw', rid: '{id}', level: '{quality}' },
+        urlField: ['data.url'],
+        quality: {
+          atmos: 'atmos',
+          atmos_plus: 'atmos_plus',
+          master: 'master'
+        }
+      },
+{
+  api: 'http://nmobi.kuwo.cn/mobi.s?f=web&user=0&source=kwplayerhd_ar_1.1.4.5_tianbao_T1A_qirui.apk&type=convert_url_with_sign&rid={id}&br={quality}',
+  idField: ['rid', 'hash', 'songId', 'id', 'songmid'],
+  urlField: ['data.url'],
+  quality: {
+    '128k': '128kmp3',
+    '320k': '320kmp3',
+    flac: '2000kflac',
+    flac24bit: '4000kflac',
+    hires: '4000kflac',
+    atmos: '20201kmflac',
+    atmos_plus: '20501kmflac',
+    master: '20900kmflac'
+  },
+  headers: {
+    'User-Agent': 'Mozilla/5.0 (Linux; Android) AppleWebKit/537.36'
+        }
+      }
+    ]
+  },
+  kg: {
+    name: '酷狗音乐',
+    apis: [
+      {
+        api: 'http://103.79.184.97/api/music/url?source=kg&songId={id}&quality={quality}&key=6C1F-53W0-GRKI-EVFG',
+        idField: ['hash', 'songmid', 'id', 'rid'],
+        headers: {
+          'User-Agent': 'Mozilla/5.0',
+          'X-Card-Key': '6C1F-53W0-GRKI-EVFG'
+        },
+        urlField: ['url', 'data.url'],
+        quality: {
+          '128k': '128k',
+          '320k': '320k',
+          flac: 'flac'
+        }
+      },
+      {
+        api: 'https://yy.zddyr.top/lx/api/?source=kg&quality={quality}&mainHash={id}',
+        idField: ['hash', 'songmid', 'id', 'rid'],
+        urlField: ['url'],
+        quality: {
+          '128k': '128k',
+          '320k': '320k',
+          flac: 'flac',
+          hires: 'hires'
+        },
+        before: (() => {
+          let deviceId = '', token = '', tokenTs = 0;
+          const SCRIPT = 'YYMusicSource', VER = 'v1.0.0';
+          return (params) => {
+            if (!deviceId) deviceId = 'lx-online-' + Math.random().toString(36).substring(2, 8) + Date.now().toString(36).slice(-4);
+            if (!token || Date.now() - tokenTs > 5 * 60 * 1000) {
+              const payload = { device_id: deviceId, ip: '0.0.0.0', timestamp: Math.floor(Date.now() / 1000), random: Math.random().toString(36).substring(2, 12) };
+              try {
+                if (globalThis.lx?.utils?.buffer?.from) {
+                  const buf = globalThis.lx.utils.buffer.from(JSON.stringify(payload), 'utf-8');
+                  token = globalThis.lx.utils.buffer.bufToString(buf, 'base64');
+                } else { token = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))); }
+              } catch (e) { token = ''; }
+              tokenTs = Date.now();
+            }
+            params.headers = params.headers || {};
+            params.headers['X-Token'] = token;
+            params.headers['X-Client'] = `${SCRIPT}/${VER} (Android)`;
+            return params;
+          };
+        })()
+      },
+      {
+        api: 'https://musicserver.haitangw.cc/v1/music/resolve-url',
+        idField: ['hash', 'songmid', 'id', 'rid'],
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' },
+        body: { source: 'kg', rid: '{id}', level: '{quality}' },
+        urlField: ['data.url'],
+        quality: {
+          '128k': 'standard',
+          '320k': 'exhigh',
+          flac: 'lossless',
+          hires: 'hires',
+          atmos: 'atmos',
+          master: 'clear'
+        }
+      }
+    ]
+  },
+  tx: {
+    name: 'QQ音乐',
+    apis: [
+      {
+        api: 'http://103.79.184.97/api/music/url?source=tx&songId={id}&quality={quality}&key=6C1F-53W0-GRKI-EVFG',
+        idField: ['songmid', 'id', 'hash'],
+        headers: { 'User-Agent': 'Mozilla/5.0', 'X-Card-Key': '6C1F-53W0-GRKI-EVFG' },
+        urlField: ['url', 'data.url'],
+        quality: { '128k': '128k', '320k': '320k', flac: 'flac', flac24bit: 'flac24bit' }
+      },
+      {
+        api: 'https://yy.zddyr.top/lx/api/?source=tx&songmid={id}&quality={quality}',
+        idField: ['songmid', 'id', 'hash'],
+        urlField: ['url'],
+        quality: { '128k': '128k', '320k': '320k', flac: 'flac', hires: 'hires' },
+        before: (() => {
+          let deviceId = '', token = '', tokenTs = 0;
+          const SCRIPT = 'YYMusicSource', VER = 'v1.0.0';
+          return (params) => {
+            if (!deviceId) deviceId = 'lx-online-' + Math.random().toString(36).substring(2, 8) + Date.now().toString(36).slice(-4);
+            if (!token || Date.now() - tokenTs > 5 * 60 * 1000) {
+              const payload = { device_id: deviceId, ip: '0.0.0.0', timestamp: Math.floor(Date.now() / 1000), random: Math.random().toString(36).substring(2, 12) };
+              try {
+                if (globalThis.lx?.utils?.buffer?.from) {
+                  const buf = globalThis.lx.utils.buffer.from(JSON.stringify(payload), 'utf-8');
+                  token = globalThis.lx.utils.buffer.bufToString(buf, 'base64');
+                } else { token = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))); }
+              } catch (e) { token = ''; }
+              tokenTs = Date.now();
+            }
+            params.headers = params.headers || {};
+            params.headers['X-Token'] = token;
+            params.headers['X-Client'] = `${SCRIPT}/${VER} (Android)`;
+            return params;
+          };
+        })()
+      },
+{
+  api: 'https://tang.api.s01s.cn/music_open_api.php?mid={id}',
+  idField: ['songmid', 'id', 'hash'],
+  urlField: ['song_play_url_pq', 'song_play_url_sq', 'song_play_url_hq', 'song_play_url_standard', 'song_play_url', 'song_play_url_fq'],
+  quality: {
+    '128k': 'song_play_url_standard',
+    '320k': 'song_play_url_hq',
+    flac: 'song_play_url_sq',
+    flac24bit: 'song_play_url_pq',
+    atmos: 'song_play_url_pq'
+  },
+  after: (data) => {
+    if (!data) throw new Error('tang 无响应');
+    const fields = ['song_play_url_pq', 'song_play_url_sq', 'song_play_url_hq', 'song_play_url_standard', 'song_play_url', 'song_play_url_fq'];
+    for (const f of fields) {
+      if (typeof data[f] === 'string' && data[f].trim()) return data[f].trim();
+    }
+    throw new Error('tang 无链接');
+  }
+},
+      {
+        api: 'https://musicserver.haitangw.cc/v1/music/resolve-url',
+        idField: ['songmid', 'id', 'hash'],
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' },
+        body: { source: 'tx', rid: '{id}', level: '{quality}' },
+        urlField: ['data.url'],
+        quality: {
+          '128k': 'standard',
+          '320k': 'exhigh',
+          flac: 'lossless',
+          flac24bit: 'hires',
+          hires: 'hires',
+          atmos: '1999',
+          atmos_plus: '2999',
+          master: 'jymaster'
+          }
+        },
+      {
+        api: 'https://a.aa.cab/qq.music?msg={keyword}&n=1&type={quality}',
+        idField: ['songmid', 'id', 'hash'],
+        urlField: ['data.music', 'playUrl', 'url', 'data.url'],
+        quality: { '128k': '0', '320k': '1', flac: '4', master: '5' }
+      }
+    ]
+  },
+wy: {
+  name: '网易云音乐',
+  apis: [
+    {
+      api: 'https://c.wwwweb.top/music/url',
+      idField: ['hash', 'songmid'],
+      urlField: ['url'],
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'lx-music-desktop/2.10.1'
+      },
+      body: { source: 'wy', musicId: '{id}', quality: '{quality}' },
+      quality: {
+        '128k': '128k',
+        '320k': '320k',
+        flac: 'flac',
+        flac24bit: 'flac24bit',
+        hires: 'hires',
+        atmos: 'atmos',
+        master: 'master'
+      },
+      after: (data) => {
+        if (data.code === 200 && data.url) return data.url;
+        throw new Error(data.message || '无数据');
+        }
+      },
+    {
+  api: 'https://musicserver.haitangw.cc/v1/music/resolve-url',
+  idField: ['songmid', 'id', 'hash'],
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' },
+  body: { source: 'wy', rid: '{id}', level: '{quality}' },
+  urlField: ['data.url'],
+  quality: {
+    '128k': 'standard',
+    '320k': 'exhigh',
+    flac: 'lossless',
+    flac24bit: 'hires',
+    hires: 'hires',
+    atmos: 'jyeffect',
+    master: 'jymaster'
+        }
+      },
+    {
+      api: 'https://yy.zddyr.top/lx/api/?source=wy&songmid={id}&quality={quality}',
+      idField: ['hash', 'songmid', 'id'],
+      urlField: ['url', 'data.url'],
+      quality: {
+        '128k': '128k',
+        '320k': '320k',
+        flac: 'flac',
+        hires: 'hires'
+      },
+      before: (() => {
+        let deviceId = '', token = '', tokenTs = 0;
+        const SCRIPT = 'YYMusicSource', VER = 'v1.0.0';
+        return (params) => {
+          if (!deviceId) deviceId = 'lx-online-' + Math.random().toString(36).substring(2, 8) + Date.now().toString(36).slice(-4);
+          if (!token || Date.now() - tokenTs > 5 * 60 * 1000) {
+            const payload = { device_id: deviceId, ip: '0.0.0.0', timestamp: Math.floor(Date.now() / 1000), random: Math.random().toString(36).substring(2, 12) };
+            try {
+              if (globalThis.lx?.utils?.buffer?.from) {
+                const buf = globalThis.lx.utils.buffer.from(JSON.stringify(payload), 'utf-8');
+                token = globalThis.lx.utils.buffer.bufToString(buf, 'base64');
+              } else { token = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))); }
+            } catch (e) { token = ''; }
+            tokenTs = Date.now();
+          }
+          params.headers = params.headers || {};
+          params.headers['X-Token'] = token;
+          params.headers['X-Client'] = `${SCRIPT}/${VER} (Android)`;
+          return params;
+        };
+      })()
+    },
+    {
+      api: 'https://mcp.nianxinxz.com/share/ceshi/wy.php?id={id}&level={quality}',
+      idField: ['hash', 'songmid', 'id'],
+      urlField: ['url'],
+      quality: {
+        '128k': 'standard',
+        '320k': 'exhigh',
+        flac: 'lossless',
+        flac24bit: 'hires',
+        hires: 'hires',
+        master: 'jymaster',
+        atmos: 'jyeffect'
+      },
+      after: (data) => {
+        if (data.code === 200 && data.url) return data.url;
+        throw new Error(data.message || 'mcp 无数据');
+      }
+    },
+   {
+  api: 'http://103.79.184.97/api/music/url?platform=wy&songId={id}&quality={quality}&key=6C1F-53W0-GRKI-EVFG',
+  idField: ['songmid', 'songId', 'id', 'hash'],
+  urlField: ['url', 'data.url', 'data'],
+  quality: {
+    '128k': '128k',
+    '320k': '320k',
+    flac: 'flac',
+    flac24bit: 'flac24bit',
+    hires: 'hires'
+  },
+  headers: {
+    'User-Agent': 'lx-music-mobile/2.0.0',
+    'X-Card-Key': '6C1F-53W0-GRKI-EVFG'
+  }
+}
+  ]
+},
+  mg: {
+    name: '咪咕音乐',
+    apis: [
+      {
+        api: 'https://yy.zddyr.top/lx/api/?source=migu&songmid={id}&quality={quality}',
+        idField: ['songmid', 'id', 'hash'],
+        urlField: ['url', 'data.url'],
+        quality: { '128k': '128k', '320k': '320k', flac: 'flac', hires: 'hires' },
+        before: (() => {
+          let deviceId = '', token = '', tokenTs = 0;
+          const SCRIPT = 'YYMusicSource', VER = 'v1.0.0';
+          return (params) => {
+            if (!deviceId) deviceId = 'lx-online-' + Math.random().toString(36).substring(2, 8) + Date.now().toString(36).slice(-4);
+            if (!token || Date.now() - tokenTs > 5 * 60 * 1000) {
+              const payload = { device_id: deviceId, ip: '0.0.0.0', timestamp: Math.floor(Date.now() / 1000), random: Math.random().toString(36).substring(2, 12) };
+              try {
+                if (globalThis.lx?.utils?.buffer?.from) {
+                  const buf = globalThis.lx.utils.buffer.from(JSON.stringify(payload), 'utf-8');
+                  token = globalThis.lx.utils.buffer.bufToString(buf, 'base64');
+                } else { token = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))); }
+              } catch (e) { token = ''; }
+              tokenTs = Date.now();
+            }
+            params.headers = params.headers || {};
+            params.headers['X-Token'] = token;
+            params.headers['X-Client'] = `${SCRIPT}/${VER} (Android)`;
+            return params;
+          };
+        })()
+      },
+      {
+        api: 'https://oiapi.net/api/MiGu_Music?msg={keyword}&br={quality}&n=1',
+        idField: ['songmid', 'id', 'hash'],
+        urlField: ['data.url', 'url'],
+        quality: { '128k': 'LQ', '320k': 'HQ', flac: 'SQ', hires: 'SQ' }
+      }
+    ]
+  }
+}
+const { EVENT_NAMES, request, on, send } = globalThis.lx;
+const cache = Object.create(null);
+const sourceKeys = Object.keys(CONFIG);
+
+const getCache = k => ENABLE_CACHE && cache[k]?.expire > Date.now() ? cache[k].data : (delete cache[k], null);
+const setCache = (k, d) => ENABLE_CACHE && (cache[k] = { data: d, expire: Date.now() + CACHE_TTL });
+
+const httpRequest = (url, options = {}) => new Promise((resolve, reject) => {
+  const timer = setTimeout(() => reject(new Error('请求超时')), options.timeout || TIMEOUT);
+  request(url, {
+    method: options.method || 'GET',
+    headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36', ...options.headers },
+    ...(options.body !== undefined ? { body: options.body } : {})
+  }, (err, resp) => {
+    clearTimeout(timer);
+    if (err) return reject(err instanceof Error ? err : new Error(String(err)));
+    if (!resp) return reject(new Error('空响应'));
+    resolve({ body: resp.body, statusCode: resp.statusCode || resp.status || 200, url: resp.url });
+  });
+});
+
+const getField = (obj, path) => path.split('.').reduce((val, p) => val == null ? undefined
+  : Array.isArray(val) ? (/^\d+$/.test(p) ? val[+p] : val.map(v => v?.[p]).find(v => v != null && v !== ''))
+  : val[p], obj);
+
+const asUrl = v => typeof v === 'string' && /^(https?:)?\/\//.test(v.trim())
+  ? (v.trim().startsWith('//') ? 'https:' + v.trim() : v.trim())
+  : null;
+
+const findUrl = (data, fields) => data == null ? null : asUrl(data) || fields.map(f => asUrl(getField(data, f))).find(Boolean) || null;
+
+const getSongId = (info, fields) => fields.map(f => getField(info, f)).find(v => v !== undefined && v !== null && v !== '')?.toString() ?? '';
+
+const qualitys = Object.create(null);
+const sources = Object.create(null);
+const idFieldsBySource = Object.create(null);
+sourceKeys.forEach(s => {
+  const apiList = CONFIG[s].apis || [];
+  const qs = [...new Set(apiList.flatMap(a => Object.keys(a.quality || {})))];
+  qualitys[s] = qs.reduce((acc, q) => (acc[q] = q, acc), {});
+  sources[s] = { name: CONFIG[s].name, type: 'music', actions: ['musicUrl'], qualitys: qs };
+  idFieldsBySource[s] = [...new Set(apiList.flatMap(a => a.idField || []))];
+});
+qualitys.local = {};
+sources.local = { name: '本地音乐', type: 'music', actions: ['musicUrl', 'lyric', 'pic'], qualitys: [] };
+
+const FALLBACK = {
+  master: ['master', 'atmos_plus', 'atmos', 'hires', 'flac24bit', 'flac', '320k', '128k'],
+  atmos_plus: ['atmos_plus', 'atmos', 'hires', 'flac24bit', 'flac', '320k', '128k'],
+  atmos: ['atmos', 'hires', 'flac24bit', 'flac', '320k', '128k'],
+  hires: ['hires', 'flac24bit', 'flac', '320k', '128k'],
+  flac24bit: ['flac24bit', 'flac', '320k', '128k'],
+  flac: ['flac', '320k', '128k'],
+  '320k': ['320k', '128k'],
+  '128k': ['128k'],
+};
+
+const substitute = (val, map) => typeof val === 'string'
+  ? val.replace(/\{(id|quality|keyword)\}/g, (_, k) => map[k] ?? '')
+  : Array.isArray(val) ? val.map(v => substitute(v, map))
+  : val && typeof val === 'object' ? Object.fromEntries(Object.entries(val).map(([k, v]) => [k, substitute(v, map)]))
+  : val;
+
+const hasPlaceholder = (api, name) => [api.api, api.body, api.headers].some(v => v && JSON.stringify(v).includes(`{${name}}`));
+
+const resolveRedirectUrl = (resp, baseUrl) => resp.url
+  ? asUrl(resp.url) || (() => { try { return new URL(resp.url, baseUrl).href; } catch { return null; } })()
+  : null;
+
+const buildParams = (api, info, quality, keyword) => {
+  const needsId = hasPlaceholder(api, 'id');
+  const needsKeyword = hasPlaceholder(api, 'keyword');
+  const id = needsId ? getSongId(info, api.idField) : '';
+  if (needsId && !id) throw new Error('缺少id字段');
+  if (needsKeyword && !keyword) throw new Error('缺少歌曲名');
+
+  const map = { id, keyword, quality: api.quality ? api.quality[quality] : quality };
+  let params = {
+    url: substitute(api.api, map),
+    headers: api.headers ? substitute(api.headers, map) : undefined,
+    body: api.body ? substitute(api.body, map) : undefined
+  };
+  if (typeof api.before === 'function') params = api.before(params) || params;
+  if (!params.url || /\{[^}]*\}/.test(params.url)) throw new Error('URL模板未配置');
+  return params;
+};
+
+const runRaw = async (api, params) => {
+  if (api.followRedirect === false) return params.url;
+  const tryMethod = async method => {
+    const r = await httpRequest(params.url, { method, headers: params.headers, timeout: api.timeout });
+    if (r.statusCode >= 400) { const err = new Error(`状态码${r.statusCode}`); err.statusCode = r.statusCode; throw err; }
+    return r;
+  };
+  const firstMethod = api.method || 'HEAD';
+  let resp;
+  try { resp = await tryMethod(firstMethod); }
+  catch (e) { if (firstMethod === 'GET' || e.statusCode !== 405) throw e; resp = await tryMethod('GET'); }
+  if ([301, 302, 303, 307, 308].includes(resp.statusCode)) {
+    const abs = resolveRedirectUrl(resp, params.url);
+    if (abs) return abs;
+  }
+  return params.url;
+};
+
+const runStandard = async (api, params) => {
+  const resp = await httpRequest(params.url, {
+    method: api.method || 'GET',
+    headers: params.headers,
+    body: params.body,
+    timeout: api.timeout
+  });
+  if (api.followRedirect !== false && [301, 302, 303, 307, 308].includes(resp.statusCode)) {
+    const abs = resolveRedirectUrl(resp, params.url);
+    if (abs) return abs;
+  }
+  const direct = asUrl(resp.body);
+  if (direct) return direct;
+  const data = typeof resp.body === 'string' ? JSON.parse(resp.body) : resp.body;
+  const parsed = typeof api.after === 'function' ? api.after(data) : data;
+  if (typeof parsed === 'string') { const u = asUrl(parsed); if (u) return u; }
+  const result = findUrl(parsed, api.urlField || ['url', 'data.url', 'playUrl']);
+  if (result) return result;
+  throw new Error('响应中未找到有效链接');
+};
+
+const tryApi = async (s, info, quality) => {
+  const apiList = CONFIG[s].apis;
+  if (!apiList?.length) throw new Error('无API配置');
+  const keyword = encodeURIComponent(info.name || info.songname || '');
+
+  const run = async api => {
+    const tag = api.api.split('?')[0].split('/').pop() || 'api';
+    if (api.quality && !api.quality[quality]) throw new Error(`${tag}:不支持${quality}`);
+    try {
+      const params = buildParams(api, info, quality, keyword);
+      return await (api.raw ? runRaw(api, params) : runStandard(api, params));
+    } catch (e) {
+      throw new Error(`${tag}:${e.message}`);
+    }
+  };
+
+  if (RACE_APIS) {
+    try { return await Promise.any(apiList.map(run)); }
+    catch (agg) { throw new Error(`所有API均失败(${quality}) [${(agg.errors || [agg]).map(e => e.message || String(e)).join(' | ')}]`); }
+  }
+
+  const fails = [];
+  for (const api of apiList) {
+    try { return await run(api); } catch (e) { fails.push(e.message || String(e)); }
+  }
+  throw new Error(`所有API均失败(${quality}) [${fails.join(' | ')}]`);
+};
+
+const inflight = Object.create(null);
+
+const apis = sourceKeys.reduce((acc, s) => {
+  acc[s] = {
+    async musicUrl(info, quality) {
+      if (!info) throw new Error('缺少musicInfo');
+      const identity = getSongId(info, idFieldsBySource[s]) || [info.name, info.singer || info.artist].filter(Boolean).join('-');
+      const key = `${s}_${identity || `anon${Math.random().toString(36).slice(2)}`}_${quality}`;
+      const cached = getCache(key);
+      if (cached) return cached;
+      if (inflight[key]) return inflight[key];
+
+      const run = (async () => {
+        const fails = [];
+        for (const q of FALLBACK[quality] || [quality]) {
+          if (!qualitys[s].hasOwnProperty(q)) continue;
+          try {
+            const result = await tryApi(s, info, q);
+            if (result) { setCache(key, result); return result; }
+          } catch (e) { fails.push(e.message || String(e)); }
+        }
+        throw new Error(fails.length ? fails.join(' || ') : '所有音质均失败');
+      })();
+
+      inflight[key] = run;
+      try { return await run; } finally { delete inflight[key]; }
+    }
+  };
+  return acc;
+}, {});
+
+on(EVENT_NAMES.request, ({ source, action, info } = {}) => {
+  if (!apis[source] || action !== 'musicUrl') return Promise.reject('不支持');
+  if (!qualitys[source]?.[info?.type]) return Promise.reject(`不支持的音质: ${info?.type}`);
+  return apis[source].musicUrl(info.musicInfo, info.type).catch(e => Promise.reject(e.message));
+});
+
+send(EVENT_NAMES.inited, { openDevTools: false, sources });
