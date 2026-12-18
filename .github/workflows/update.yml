@@ -62,7 +62,7 @@ jobs:
               except Exception as e:
                   print(f"FAIL {name}: {e}")
 
-          # 2. 尝试从你提供的监听页抓取额外可用源
+          # 2. 尝试从监听页抓取额外可用源
           status_url = "https://anhe-player.loc.cc/sources/"
           try:
               st, raw = fetch(status_url)
@@ -73,7 +73,7 @@ jobs:
 
               idx = 1
               for u in sorted(urls):
-                  if any(u == x[1] for x in SOURCES):
+                  if any(u == x[2] for x in SOURCES):
                       continue
                   try:
                       st2, d2 = fetch(u)
@@ -97,9 +97,10 @@ jobs:
 
           for sid, (name, url, size) in found.items():
               raw_url = f"https://raw.githubusercontent.com/{repo}/{branch}/sources/{sid}.js"
+              no_proto = raw_url.replace("https://", "")
               lines.append(f"{name}:")
-              lines.append(f"  国内加速1: https://ghproxy.net/{raw_url}")
-              lines.append(f"  国内加速2: https://gh.llkk.cc/{raw_url}")
+              lines.append(f"  国内加速1(车机可用): https://gh-proxy.com/{no_proto}")
+              lines.append(f"  国内加速2(备用): https://gh-proxy.com/{raw_url}")
               lines.append(f"  原始地址: {raw_url}")
               lines.append("")
 
