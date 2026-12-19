@@ -1,10 +1,1643 @@
-/**
- * @name 念心音源
- * @description 音源更新，关注微信公众号: 念心小站
- * @version 1.0.2
- * @author 念心小站
- * @mail 微信公众号: 念心小站
- * @homepage 微信公众号: 念心小站
- * @update_url https://gitee.com/nianxinxz1/emo-music/raw/master/wubian.json
+/*!
+ * @name 星澜聚合音源 (StellarWave)
+ * @description 星澜 v4.0.2 与墨澜 v2.3.6 融合版：落月 QQ 主线路 + 云记（海堂）/HYWmusic/星海/念心等备用后端，支持母带/全景声/汽水音乐
+ * @version v4.0.2
+ * @author 星澜团队
+ * @homepage https://github.com/your-repo/StellarWave
+ * @license MIT
+ * @update 2026-11-06
+ * @changelog
+ *   - v4.0.2 (2026-11-06)
+ *     · QQ 音乐主线路改为「落月」API（api.vkeys.cn），v2 geturl 失败自动降级到 v3 song/link
+ *     · 落月音质映射：6=128k 8=320k 10=flac 11=hires 13=atmos 16=atmos_plus 14=master
+ *     · 修复 HYWmusic 后端：卡密 6C1F-53W0-GRKI-EVFG，完整 musicInfo 参数（对齐 HYWmusic v1.2.0）
+ *     · QQ / 酷狗后端池 HYWmusic 提升到可用位置
+ *     · QQ 官方后端从 Cookie 提取真实 uin，检测试听片段（freeTrialInfo / RS0），避免只播放几秒
+ *     · 各平台 HYWmusic 后端统一 getHYWMusicUrl 实现，按平台做音质降级映射
+ *     · 白姬KG 卡密同步更新为 6C1F-53W0-GRKI-EVFG
+ *   - v4.0.1 (2026-11-05) 修复与合并版本
+ *     · 融合墨澜 v2.3.5：QQ / 咪咕 / 酷狗采用云记（海堂）resolve-url 为主线路
+ *     · 新增汽水音乐 (qs) 音源（星海汽水双线路）
+ *     · 咪咕：云记主线路 + 音质路径改写与降级探测
+ *     · 网易云官方 enhance/player/url/v1：ids 改为 "[id]" 字符串，immerseType 仅 sky 携带
+ *     · QQ 官方文件前缀：臻品母带 AI00、臻品音质 Q000、全景声 Q001/Q003
+ *     · 移除 QQ 越权后端；URL 缓存 20 分钟；并发合并；滑动窗口限流
+ *     · 请求 body 统一序列化为 JSON，全部请求增加超时兜底
+ *     · 酷我：高音质走流媒体直链，普通音质跳过流媒体直链
  */
-function _0x11d1(_0x433bb3,_0x331e94){_0x433bb3=_0x433bb3-0x172;const _0x258611=_0x2586();let _0x5bfb6c=_0x258611[_0x433bb3];if(_0x11d1['jVEblt']===undefined){var _0x31bb16=function(_0x522444){const _0x11d123='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x42d204='',_0x17f9e9='';for(let _0x186e6a=0x0,_0x4a4274,_0x13c2e6,_0x550634=0x0;_0x13c2e6=_0x522444['charAt'](_0x550634++);~_0x13c2e6&&(_0x4a4274=_0x186e6a%0x4?_0x4a4274*0x40+_0x13c2e6:_0x13c2e6,_0x186e6a++%0x4)?_0x42d204+=String['fromCharCode'](0xff&_0x4a4274>>(-0x2*_0x186e6a&0x6)):0x0){_0x13c2e6=_0x11d123['indexOf'](_0x13c2e6);}for(let _0x2e28a5=0x0,_0x4c26ed=_0x42d204['length'];_0x2e28a5<_0x4c26ed;_0x2e28a5++){_0x17f9e9+='%'+('00'+_0x42d204['charCodeAt'](_0x2e28a5)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x17f9e9);};const _0x28b258=function(_0x65dee2,_0x10f702){let _0x313c74=[],_0x528feb=0x0,_0x29653c,_0x28a6f2='';_0x65dee2=_0x31bb16(_0x65dee2);let _0x25affb;for(_0x25affb=0x0;_0x25affb<0x100;_0x25affb++){_0x313c74[_0x25affb]=_0x25affb;}for(_0x25affb=0x0;_0x25affb<0x100;_0x25affb++){_0x528feb=(_0x528feb+_0x313c74[_0x25affb]+_0x10f702['charCodeAt'](_0x25affb%_0x10f702['length']))%0x100,_0x29653c=_0x313c74[_0x25affb],_0x313c74[_0x25affb]=_0x313c74[_0x528feb],_0x313c74[_0x528feb]=_0x29653c;}_0x25affb=0x0,_0x528feb=0x0;for(let _0x4f45e0=0x0;_0x4f45e0<_0x65dee2['length'];_0x4f45e0++){_0x25affb=(_0x25affb+0x1)%0x100,_0x528feb=(_0x528feb+_0x313c74[_0x25affb])%0x100,_0x29653c=_0x313c74[_0x25affb],_0x313c74[_0x25affb]=_0x313c74[_0x528feb],_0x313c74[_0x528feb]=_0x29653c,_0x28a6f2+=String['fromCharCode'](_0x65dee2['charCodeAt'](_0x4f45e0)^_0x313c74[(_0x313c74[_0x25affb]+_0x313c74[_0x528feb])%0x100]);}return _0x28a6f2;};_0x11d1['apizgl']=_0x28b258,_0x11d1['LPtCgv']={},_0x11d1['jVEblt']=!![];}const _0x627f99=_0x258611[0x0],_0x15a84d=_0x433bb3+_0x627f99,_0x76f80b=_0x11d1['LPtCgv'][_0x15a84d];return!_0x76f80b?(_0x11d1['BxDQzW']===undefined&&(_0x11d1['BxDQzW']=!![]),_0x5bfb6c=_0x11d1['apizgl'](_0x5bfb6c,_0x331e94),_0x11d1['LPtCgv'][_0x15a84d]=_0x5bfb6c):_0x5bfb6c=_0x76f80b,_0x5bfb6c;}const _0x5ea5aa=_0x11d1,_0x2eea19=_0x5bfb;(function(_0x43964a,_0x4fbc33){const _0x19f259=_0x11d1,_0x5434e7=_0x5bfb,_0x203b90=_0x43964a();while(!![]){try{const _0x257342=parseInt(_0x5434e7(0x207))/0x1+parseInt(_0x5434e7(0x276))/0x2+parseInt(_0x5434e7(0x1ad))/0x3*(parseInt(_0x5434e7(0x19b))/0x4)+-parseInt(_0x19f259(0x1e6,'UgFp'))/0x5*(-parseInt(_0x19f259(0x19c,'FWV^'))/0x6)+-parseInt(_0x5434e7(0x26e))/0x7*(-parseInt(_0x19f259(0x265,'29BH'))/0x8)+parseInt(_0x5434e7(0x1f8))/0x9+-parseInt(_0x19f259(0x1da,'NyG4'))/0xa;if(_0x257342===_0x4fbc33)break;else _0x203b90['push'](_0x203b90['shift']());}catch(_0x55e745){_0x203b90['push'](_0x203b90['shift']());}}}(_0x2586,0x2045c));const {EVENT_NAMES,request,on,send}=globalThis['lx'],CURRENT_VERSION=_0x2eea19(0x18f),VERSION_CHECK_URL=_0x2eea19(0x188),_0x10c252={};function _0x2586(){const _0x5d05f8=['A3FPN7pKUza','mZm2mdrzB0LZzxu','uLRcH8ovgmouvCkBfG','C3rHBMrHCMq','W7NcQmkEFXy','5Qoa5P+L5PU05PAW5AsX6lsLoG','r2ddUCoa','WR/cUmkfW4BdKq','gbJcUmozhG','EfzbCg4','D3DQCw0','CmopefddNW','WPukWORdTM4','tNDyEmoukSoLW5NcTCoM','DgHLBG','pSkaW6HukW','nJSbWRfa','er7dLCoopW','WORdOHmNcq','mZLuBvzQD04','WO9/W4Kmia','WO0JW4jwW4xdPWC','WOtcREMCSos7Va','vxzowMu','BxvZAwm','xSkRW5ScWO8','W4JdNZSLWPq','Ahr0CdOVl21JCc5UAwfUEgLUEhOUy29Tl3nOyxjLl2nLC2HPl3r4lNbOCd9Pzd0','EvvlANK','wSkXAKJcQG','W6agW4/cHCkX','zg5LA0y','yu1jD0u','dColW7PJWRu','qt8oeJRcMmomWQi','WQvE6z2s5lIk','mrxcGqO6','Bg9ZC2XLC3m','5Qg35P205PQP5Psz5yEa6zEfsEAVPEw6PowlU+wLVowmOmkF','Ahr0CdOVl21JCc5UAwfUEgLUEhOUy29Tl3nOyxjLl2nLC2HPl21NlNbOCd9Pzd0','uv9ZWQKU','W4ldIbyiWQ8','WQFdSmo4iuNcISofqIRcO8kgjgC','A3flA1G','jNr5Cgu9BxaZ','zfv2CMG','DhLWzq','W782DSocWRxdOLRcNSoE','s1PzCwq','5PQi5PE95ywi5A+bqNa','Ee5xvwK','WPldMmk0kSo6','W5FdIJKRWPtcMa','d8o+mmoC','EmorgK/dHW','c8krW4ygWQb7WOTXqG','5B+A5yM45BEk5PMP5PYd5Psc54MH5P+Yk+ATQUw7KowjM+wNGowmNa','W6FcSCoJW43dLW','CMvXDwvZDa','wCk0AmoEnJW','CSoQWPpdVwO','WRy/W50','cZRcPWKv','W7pcVSkICbNdKq','W7ddU0bSWPVdGCkZeCoapSovW7jJ','d8o1vmoAbZ7dRSkB','WPZdNCkNla','C29Uz21Pza','FmkNE1lcRW','WPJcRCkPW53dTa','oWJcMq','WPL8E8khoCkdWQ5dW5tcPCk/','dCoXWRVdMCo3','DhbkrMq','DMvYC2LVBG','jMXLDMvSpq','WOhcPMNcNfZcKaddH8ooWRm','WQyZCfRdSa','WPVcOUMCSos7Va','WPhcHHy1W78','rCktW74bWO0','WRVdTCk/nCo/','5B2t5yMn5BEY5PIV5PYa5PAW54Mi5PYSloATO+w4UowiNEwNI+wmLG','W7hdP8ksWRi','W77dNLvClNu','W7tcR8ovW43dOa','hqdcHa89','m8olWQJdGCkzguXlmmo4bCk9nNyZWQ52ySolge/dTmkvW4XUWQqqsbXhW65qW7HhW77cP1veWOldHSoDWQXcW73cRCk7wG','WO07W55qW4xcTLDTWQS','rgDWu0y','W5v+Ed0wWOlcLSopDa','WR8nWRddM2W','mti4AW','Cw9it0m','mtyYodCZounmwMPiuG','FmoodLBdJ1FdSSky','qSoYmgRdQW','W64OD8oiWOC','s3PlsKq','W4xdNWNdJg0','W7BcM8oCW6JdHa','hdVcU8oodW','W4ZcGCoOW7FdHq','BLjsD1C','ndm4AKPOufn6','CxL1rKS','xYuthdtcPmoA','q2fuWPS9','W7dcK8k1bmot','mtG1mJq3vKrODhj0','EZGlitC','DMPjyK4','WQRcLCoGESkj','WOPG6z+75lQ0','W7n3iSodqHCmWRa','t1DXreq','iSkisW/cMfVdR8k9mCk5W64','WQpdQs8Hl8o4W5/cSG','WQ0dW73cNSkmgmovAwy','W7dcQSkREG','tu1TDu8','thLnDMC','weyaWO7cIa','WPyPW7DvjW','zXaKcJ0','BhbACK4','r0zOvLK','W60BW6xcJq','WPZcGmkfW4/dSW','kHZdRmoQoG','W77cJmktsIK','WPyVWQPVvG','5y2q54Y25Psx54MI5P+9A+MEG+IMV+AzT+AxLsROHi3MN7NLSQVKU6ZKVOxLIiNLPkpLJlPi','zMXHyW','W7PbwsHNW5nBWRO','W7/cTCkkhmo3','A3z5EeG','vNvVD1u','EmoIeN3dRW','WOWEW51lfa','DhJPN7pKUza','FcG7ere','WPf2E8kxj8kpWQ1e','WPP9WP9l','yM9KEq','hCkhBW','WQvmW5iZgSkCmMzy','iY/dPCohnW','WQZdShnVza','W6dcOmkHbCoR','Ahr0CdOVl211C2LJlM54Aw54EI5JB20Vy3n5l3D5lNbOCd9Pzd0','DxbKyxrLvxjS','vLPuCwS','WO9xtmk8dq','WRqmlG','v216wuy','nJC0nwzmzufsvq','sLnTr2q','wvDfA0m','W4XnBH5n','pmoJW6rKWQW','z3fgu2q','WQZdQCo1W4BcIW','W7aExmoGWQu','AgfZAa','WQDTeCotW6a','vvSPWP7cHa','W4K2W5nrW4S','W6Gld8k7WOxdHhDOW6RcV8oU','mclcQ8osba','ANLTyxn0zxi','yNL0CwS','W6izW63cMSkmqq','W5ldPt4eWQq','ANLLzMzLy3q','W49jW7NdTG','A1HQEey','vvjxqLO','ExPyzLq','z1n5ChO','WROjWRzIvq','cCk/xK7cRW','WRBcSmoyWQOeWRZcVa','BgvUz3rO','WQb6WO8ViW','WPa4WP5RFq','vgj5v2G','CuD5BKS','W7GdW6xcGmknrmokFq','W6NdSIuIjSkGW4hcSCoL','teDfEfG','iG7dJ8oSfa','W6hdLu5BiN7cUW','xCoCWRddQaFdJIyfqCkovLnxW4xcVSoxW77dJCoKkSkIkmkyFmo+W4BdHCo9W5a0rSoOk8kDbI4WWQ7cLmolzCobAK7dMZ0I','yxrTB3m','WP8XW6LolG','WQvEcCojW57dOmkonIKhavuM','W6hdIYJdG3a','W7dcPCkXWRbR','6k+35PU05PAW5zco5l2/55sO','q1tdLHi','W6jeCY1B','WP/dS0fMra','WRdcT8ksh8oND8k7t8o6m35yWRC','zxHOAwDO','s2RdPqBcIW','yMhPN6JKUQ8','WOeMxehdLq','EKTSq3G','WPqtWQFdU3q','W6uLW5BcMCk+','w3nuESo7','n3beuhrIwa','WRWgoSobWOJdG8k0vsFdQI8','W7FcOCkqWR54kcO0xG','rfn2Bxy','WPuVhCogWPq','wwrRzha','WQBcOWaLW6C','BwFPN7pKUza','mJG5odCWruLZz0XM','mZiWAW','wxjoC0K','bapdICo2aG','BLPRsNy','D3NPN7pKUza','WQaTkmosWRW','kHRcHaOZ','W7ddKWRdJg0','W7hcO+MCKos6HW','W7xdV8oxtW','WRCnWQa','zgvZy3jPChrPB24','r09XBfi','FgKjWOhcPSo1btW','Fx7PN6JKUQ8','nZmXmta2mgLrruD2qW','5y+r546W5PAW54Mi5PYSihy','xZ4Cft3cRmomWQO','W77cT2LNDCkTWPtcSmkVCdGQhq','WPfRo8oNW58','ywTXEeW','txLKuxq','WRddLxb9Da','Bg9N','W6VdJreMWQG','WRZdKsWleW','W4RdNmo+w8k1','A1rAq1u','6kEJ5P6q54Mi5PYS5l+H5OgV5AsX6lsLoG','AgLYzxm','ACk2W4KBWRm','wgfLqu0','W7KPFmoeWQZdRMS','BxvZAwnvCMW','WOJdHCo2W7dcM2fBW4K','W54LW5pcRmkZ','sN/dGZRcPq','WRucmq','Ahr0CdOVl21JCc5UAwfUEgLUEhOUy29Tl3nOyxjLl2nLC2HPl2T3lNbOCd9Pzd0','W53dGZyV','vL4TWO3cKG','B21cC0m','W5RdOH47WQu','A2FPN7pKUza','BwfZDgvY','sfNdHaxcUCky','g8kuW4LVi8kq','WROhcc0','Ahr0Chm6lY9NAxrLzs5JB20VBMLHBNHPBNH6ms9LBw8TBxvZAwmVCMf3l21HC3rLCI93DwjPyw4UANnVBG','xCk9AKZcIq','rCk2wmorbq','vKjLtfi','jtVdH8oDpG','WRqoWO5FEa','qMzQt2C','ms4WlJi','FCo4WOhdS1O','oSouWQ3dICoV','BLbTDNa','WQBcGGrd','W7WKW4ntjrzaatK','BwfW','r0jxzvC','v3PQy0i','qwfnWPO5','W70yW79XW5G'];_0x2586=function(){return _0x5d05f8;};return _0x2586();}_0x10c252[_0x5ea5aa(0x1ed,'xd@4')]=_0x5ea5aa(0x288,'*Wpw'),_0x10c252[_0x5ea5aa(0x1cf,'MZkB')]=_0x5ea5aa(0x1d9,'Mb))'),_0x10c252[_0x5ea5aa(0x1dc,')1XY')]=_0x5ea5aa(0x20f,'iCy$'),_0x10c252[_0x2eea19(0x184)]=_0x2eea19(0x184),_0x10c252[_0x2eea19(0x25c)]=_0x5ea5aa(0x206,'cH!W');const _0x50d340={};_0x50d340[_0x2eea19(0x1f6)]=_0x5ea5aa(0x220,'XMYf'),_0x50d340[_0x5ea5aa(0x1a0,'GHe1')]=_0x5ea5aa(0x1d9,'Mb))'),_0x50d340[_0x5ea5aa(0x219,'*t&q')]=_0x2eea19(0x1bf),_0x50d340[_0x5ea5aa(0x1ff,'GHe1')]=_0x2eea19(0x175),_0x50d340[_0x5ea5aa(0x185,'T&KZ')]=_0x2eea19(0x184),_0x50d340[_0x5ea5aa(0x1a5,'gxy$')]=_0x2eea19(0x25c);const _0x2fbdf5={};_0x2fbdf5[_0x5ea5aa(0x229,'ffOa')]=_0x2eea19(0x19d),_0x2fbdf5[_0x2eea19(0x277)]=_0x2eea19(0x266),_0x2fbdf5[_0x5ea5aa(0x17f,'@qBD')]=_0x2eea19(0x1bf),_0x2fbdf5[_0x2eea19(0x175)]=_0x5ea5aa(0x1cd,')1XY'),_0x2fbdf5[_0x2eea19(0x248)]=_0x2eea19(0x248),_0x2fbdf5[_0x2eea19(0x244)]=_0x5ea5aa(0x17a,'yfds');const _0x3ae75f={};_0x3ae75f[_0x5ea5aa(0x249,'32gs')]=_0x5ea5aa(0x256,'*t&q'),_0x3ae75f[_0x2eea19(0x277)]=_0x2eea19(0x266),_0x3ae75f[_0x2eea19(0x21f)]=_0x5ea5aa(0x20c,')coW');const _0x136061={};_0x136061[_0x2eea19(0x1f6)]=_0x2eea19(0x19d),_0x136061[_0x2eea19(0x277)]=_0x5ea5aa(0x1d5,'MZkB'),_0x136061[_0x5ea5aa(0x1dc,')1XY')]=_0x5ea5aa(0x228,'Cr&J');const _0x4bdc09={};function _0x5bfb(_0x433bb3,_0x331e94){_0x433bb3=_0x433bb3-0x172;const _0x258611=_0x2586();let _0x5bfb6c=_0x258611[_0x433bb3];if(_0x5bfb['UeTwss']===undefined){var _0x31bb16=function(_0x28b258){const _0x522444='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x11d123='',_0x42d204='';for(let _0x17f9e9=0x0,_0x186e6a,_0x4a4274,_0x13c2e6=0x0;_0x4a4274=_0x28b258['charAt'](_0x13c2e6++);~_0x4a4274&&(_0x186e6a=_0x17f9e9%0x4?_0x186e6a*0x40+_0x4a4274:_0x4a4274,_0x17f9e9++%0x4)?_0x11d123+=String['fromCharCode'](0xff&_0x186e6a>>(-0x2*_0x17f9e9&0x6)):0x0){_0x4a4274=_0x522444['indexOf'](_0x4a4274);}for(let _0x550634=0x0,_0x2e28a5=_0x11d123['length'];_0x550634<_0x2e28a5;_0x550634++){_0x42d204+='%'+('00'+_0x11d123['charCodeAt'](_0x550634)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x42d204);};_0x5bfb['Eohtxp']=_0x31bb16,_0x5bfb['qeVZdm']={},_0x5bfb['UeTwss']=!![];}const _0x627f99=_0x258611[0x0],_0x15a84d=_0x433bb3+_0x627f99,_0x76f80b=_0x5bfb['qeVZdm'][_0x15a84d];return!_0x76f80b?(_0x5bfb6c=_0x5bfb['Eohtxp'](_0x5bfb6c),_0x5bfb['qeVZdm'][_0x15a84d]=_0x5bfb6c):_0x5bfb6c=_0x76f80b,_0x5bfb6c;}_0x4bdc09['kg']=_0x10c252,_0x4bdc09['tx']=_0x50d340,_0x4bdc09['wy']=_0x2fbdf5,_0x4bdc09['kw']=_0x3ae75f,_0x4bdc09['mg']=_0x136061;const qualitys=_0x4bdc09,apis={'kg':{'musicUrl'(_0x1ec113,_0x3ba2c2){const _0x215cb3=_0x5ea5aa,_0x4030dd=_0x2eea19,_0x40bcae={'nPmvp':function(_0x533b54,_0x1e0d2a){return _0x533b54(_0x1e0d2a);},'omBsC':function(_0x31683a,_0x1eece8){return _0x31683a===_0x1eece8;},'LzHOm':_0x4030dd(0x26a),'lTSwU':_0x4030dd(0x1b1),'wTvvr':function(_0x37bce0,_0x2ce83d){return _0x37bce0(_0x2ce83d);}};let _0x28d26a='';const _0xe75860=_0x1ec113[_0x4030dd(0x23e)];return console[_0x4030dd(0x28e)](_0x3ba2c2,_0xe75860),_0x28d26a=_0x215cb3(0x1f1,'B40X')+_0xe75860+_0x4030dd(0x1e5)+_0x3ba2c2+_0x215cb3(0x1f2,'ffOa'),new Promise(_0x9b7ba=>{const _0x1cb650=_0x215cb3,_0x3ea212=_0x4030dd;_0x40bcae[_0x3ea212(0x181)](_0x40bcae[_0x1cb650(0x1a9,'K9u6')],_0x40bcae[_0x1cb650(0x200,'Z#)3')])?_0x40bcae[_0x3ea212(0x192)](_0x13c0e9,_0x1741a5):_0x40bcae[_0x1cb650(0x189,'ZoGX')](_0x9b7ba,_0x28d26a);});}},'tx':{'musicUrl'(_0x212818,_0x9d0f0f){const _0x28a225=_0x5ea5aa,_0x224087=_0x2eea19,_0x509672={'bjvIP':function(_0x1438c2,_0x5e68ab){return _0x1438c2(_0x5e68ab);}};let _0x2b9c95='';const _0xe9f5a0=_0x212818[_0x224087(0x1dd)];return console[_0x28a225(0x234,'xAkK')](_0x9d0f0f,_0xe9f5a0),_0x2b9c95=_0x224087(0x1b5)+_0xe9f5a0+_0x224087(0x1e5)+_0x9d0f0f+_0x28a225(0x257,'iCy$'),new Promise(_0x5dade9=>{const _0x47f5a3=_0x28a225;_0x509672[_0x47f5a3(0x279,'FWV^')](_0x5dade9,_0x2b9c95);});}},'wy':{'musicUrl'(_0x507cca,_0x1e3fea){const _0xb0f3d=_0x2eea19,_0x3ca5c0={'xNWUi':function(_0x226328,_0x5ed2c6){return _0x226328(_0x5ed2c6);}};let _0x23d6cd='';const _0x40747e=_0x507cca[_0xb0f3d(0x1dd)];return console[_0xb0f3d(0x28e)](_0x1e3fea,_0x40747e),_0x23d6cd=_0xb0f3d(0x230)+_0x40747e+_0xb0f3d(0x1e5)+_0x1e3fea+_0xb0f3d(0x1c6),new Promise(_0x4cf8e7=>{const _0x3ad180=_0xb0f3d;_0x3ca5c0[_0x3ad180(0x1cc)](_0x4cf8e7,_0x23d6cd);});}},'kw':{'musicUrl'(_0x60af2a,_0x4b8a3e){const _0x2e9795=_0x5ea5aa,_0x3fcb4a=_0x2eea19,_0x3bb569={'VZTqk':_0x3fcb4a(0x1ec),'SIMUG':function(_0x5eb533,_0x6374e4,_0x2a52a4){return _0x5eb533(_0x6374e4,_0x2a52a4);},'Ydkdp':_0x2e9795(0x285,'857h'),'wwjqm':_0x3fcb4a(0x1b2),'GBWeW':_0x3fcb4a(0x179),'KZYqd':_0x2e9795(0x193,'A7Yx'),'nRRwW':_0x3fcb4a(0x277),'GFhVY':_0x2e9795(0x211,'Mb))'),'JSmGd':_0x3fcb4a(0x226),'EdOuJ':_0x3fcb4a(0x27b),'xNapF':_0x2e9795(0x1b0,'8e9i'),'oGtKy':_0x3fcb4a(0x275),'AvqFZ':function(_0x2da997,_0x3e9a29){return _0x2da997!==_0x3e9a29;},'DSvmv':_0x2e9795(0x224,'gxy$'),'xWVeG':function(_0x1cb054,_0x2225d7){return _0x1cb054(_0x2225d7);}};let _0x2b8314='';const _0x555cdf=_0x60af2a[_0x2e9795(0x178,'C$OQ')];return console[_0x2e9795(0x22b,'(x8!')](_0x4b8a3e,_0x555cdf),_0x2b8314=_0x2e9795(0x25b,'IE4e')+_0x555cdf+_0x3fcb4a(0x1e5)+_0x4b8a3e+_0x3fcb4a(0x1c6),new Promise(_0x5fbe8b=>{const _0x5170bf=_0x3fcb4a,_0x5ee135=_0x2e9795;_0x3bb569[_0x5ee135(0x1f5,'32gs')](_0x3bb569[_0x5170bf(0x271)],_0x3bb569[_0x5ee135(0x176,'idXS')])?(_0x868345[_0x5170bf(0x28e)](_0x3bb569[_0x5170bf(0x232)]),_0x3bb569[_0x5ee135(0x1fa,'gxy$')](_0x40d774,_0x24cc5f[_0x5ee135(0x246,'*t&q')],{'openDevTools':![],'sources':{'kg':{'name':_0x3bb569[_0x5170bf(0x273)],'type':_0x3bb569[_0x5ee135(0x1ab,'FWV^')],'actions':[_0x3bb569[_0x5ee135(0x1d6,'IE4e')]],'qualitys':[_0x3bb569[_0x5ee135(0x253,'Mt0v')],_0x3bb569[_0x5ee135(0x267,'T&KZ')],_0x3bb569[_0x5ee135(0x252,'CtMl')]]},'tx':{'name':_0x3bb569[_0x5170bf(0x237)],'type':_0x3bb569[_0x5ee135(0x1df,'8e9i')],'actions':[_0x3bb569[_0x5ee135(0x180,'($q$')]],'qualitys':[_0x3bb569[_0x5ee135(0x172,'29BH')],_0x3bb569[_0x5ee135(0x221,'cH!W')],_0x3bb569[_0x5ee135(0x1c2,'857h')]]},'wy':{'name':_0x3bb569[_0x5ee135(0x1ac,'iCy$')],'type':_0x3bb569[_0x5170bf(0x1a4)],'actions':[_0x3bb569[_0x5ee135(0x27e,'UgFp')]],'qualitys':[_0x3bb569[_0x5ee135(0x216,'*Wpw')],_0x3bb569[_0x5170bf(0x201)],_0x3bb569[_0x5ee135(0x1ae,'BMGd')]]},'kw':{'name':_0x3bb569[_0x5ee135(0x27c,'xAkK')],'type':_0x3bb569[_0x5ee135(0x269,'*sDT')],'actions':[_0x3bb569[_0x5ee135(0x23a,'AFZr')]],'qualitys':[_0x3bb569[_0x5170bf(0x1ca)],_0x3bb569[_0x5ee135(0x26c,'*t&q')],_0x3bb569[_0x5170bf(0x218)]]},'mg':{'name':_0x3bb569[_0x5ee135(0x17c,'T&KZ')],'type':_0x3bb569[_0x5ee135(0x1d8,'1&Gs')],'actions':[_0x3bb569[_0x5170bf(0x196)]],'qualitys':[_0x3bb569[_0x5170bf(0x1ca)],_0x3bb569[_0x5170bf(0x201)],_0x3bb569[_0x5170bf(0x218)]]}}})):_0x3bb569[_0x5ee135(0x24f,'(x8!')](_0x5fbe8b,_0x2b8314);});}},'mg':{'musicUrl'(_0x21f739,_0x331dd4){const _0x67d1eb=_0x5ea5aa,_0x27f39d=_0x2eea19,_0x13a190={'NUnWc':function(_0x33a67,_0xb75921){return _0x33a67(_0xb75921);}};let _0x1cd5dd='';const _0x58ba3d=_0x21f739[_0x27f39d(0x1dd)];return console[_0x27f39d(0x28e)](_0x331dd4,_0x58ba3d),_0x1cd5dd=_0x27f39d(0x1c1)+_0x58ba3d+_0x27f39d(0x1e5)+_0x331dd4+_0x67d1eb(0x194,'#!Cx'),new Promise(_0x195982=>{const _0x26d291=_0x67d1eb;_0x13a190[_0x26d291(0x23c,'yfds')](_0x195982,_0x1cd5dd);});}}},compareVersions=(_0x1a89ba,_0x16de08)=>{const _0xf0c06e=_0x2eea19,_0x576f38=_0x5ea5aa,_0x378642={'EaSmn':function(_0x432091,_0x3d0ad5){return _0x432091(_0x3d0ad5);},'CRxbl':function(_0xfbbfc0,_0xc6f32b){return _0xfbbfc0<_0xc6f32b;},'XaeAM':function(_0x431940,_0x20c956){return _0x431940===_0x20c956;},'dnekF':_0x576f38(0x25f,'UgFp'),'MydQt':function(_0x4a4c8e,_0x16044f){return _0x4a4c8e>_0x16044f;},'sWpYP':function(_0x10a3dd,_0x580dd1){return _0x10a3dd<_0x580dd1;}},_0x599e0b=_0x1a89ba[_0x576f38(0x1b4,'@qBD')]('.')[_0xf0c06e(0x195)](Number),_0x560637=_0x16de08[_0x576f38(0x1b4,'@qBD')]('.')[_0xf0c06e(0x195)](Number);for(let _0x5ea648=0x0;_0x378642[_0x576f38(0x18c,'FWV^')](_0x5ea648,Math[_0x576f38(0x17d,'xAkK')](_0x599e0b[_0xf0c06e(0x251)],_0x560637[_0x576f38(0x1ce,'@qBD')]));_0x5ea648++){if(_0x378642[_0xf0c06e(0x177)](_0x378642[_0xf0c06e(0x1b9)],_0x378642[_0x576f38(0x1fb,'C$OQ')])){const _0x3f8160=_0x599e0b[_0x5ea648]||0x0,_0x43fa83=_0x560637[_0x5ea648]||0x0;if(_0x378642[_0xf0c06e(0x28c)](_0x3f8160,_0x43fa83))return 0x1;if(_0x378642[_0x576f38(0x290,'iCy$')](_0x3f8160,_0x43fa83))return-0x1;}else _0x378642[_0x576f38(0x25d,'#!Cx')](_0x32ed7e,_0x5c3fcf);}return 0x0;},checkUpdate=async()=>{const _0x2d1bcd=_0x2eea19,_0x26954d=_0x5ea5aa,_0x30face={'bytqk':function(_0x432f70,_0x25157a){return _0x432f70(_0x25157a);},'qoHOC':function(_0x5409c2,_0x5a1fd0){return _0x5409c2!==_0x5a1fd0;},'VBeLR':_0x26954d(0x28a,'8@ym'),'YrNsI':_0x26954d(0x1b7,'ZoGX'),'rNDXF':_0x2d1bcd(0x19f),'lpZrN':function(_0x5cd22f,_0x9e18d){return _0x5cd22f===_0x9e18d;},'olIEa':_0x26954d(0x190,'IE4e'),'UxOdJ':function(_0x194097,_0x122436){return _0x194097<_0x122436;},'gqFSd':function(_0x44bb2a,_0x1fe11e,_0x4317d2){return _0x44bb2a(_0x1fe11e,_0x4317d2);},'fpmvZ':_0x2d1bcd(0x174),'TbyWh':function(_0x261716,_0x3facce){return _0x261716(_0x3facce);},'OWqDD':function(_0x309399,_0x34cee){return _0x309399(_0x34cee);},'IZzfM':function(_0x43bb6f,_0x1c8732){return _0x43bb6f!==_0x1c8732;},'hvAwH':_0x2d1bcd(0x27a),'VuowU':_0x2d1bcd(0x235),'WxVeN':function(_0x5ee8dc,_0x2f1f82,_0x4fdc59,_0x3c0b8c){return _0x5ee8dc(_0x2f1f82,_0x4fdc59,_0x3c0b8c);},'yUKjy':_0x26954d(0x1e0,'1&Gs')};return new Promise((_0xab96b6,_0x5b9628)=>{const _0x5d2645=_0x26954d,_0x22f35b=_0x2d1bcd,_0x26a98e={'URWBZ':function(_0x3a7086,_0x1042d7){const _0x224e9a=_0x11d1;return _0x30face[_0x224e9a(0x241,'ffOa')](_0x3a7086,_0x1042d7);},'MMmuO':function(_0x4bacfe,_0x340c25){const _0x3a4878=_0x5bfb;return _0x30face[_0x3a4878(0x245)](_0x4bacfe,_0x340c25);},'sNdtJ':function(_0xa4f0b5,_0x4d1b86){const _0x9aaea=_0x5bfb;return _0x30face[_0x9aaea(0x1f7)](_0xa4f0b5,_0x4d1b86);},'ExVXN':function(_0x328094,_0x33151d){const _0x2796b4=_0x5bfb;return _0x30face[_0x2796b4(0x1f7)](_0x328094,_0x33151d);},'MLTdn':_0x30face[_0x22f35b(0x18b)],'dUvrh':_0x30face[_0x22f35b(0x278)],'ygADO':_0x30face[_0x5d2645(0x233,'Cr&J')],'iJiHD':function(_0x5f1f94,_0x522525){const _0x9c7827=_0x22f35b;return _0x30face[_0x9c7827(0x217)](_0x5f1f94,_0x522525);},'LGExX':_0x30face[_0x5d2645(0x18d,'Mt0v')],'jqRgp':function(_0x47eef3,_0x5d3929){const _0x42217f=_0x5d2645;return _0x30face[_0x42217f(0x205,'857h')](_0x47eef3,_0x5d3929);},'TznMp':function(_0x2775f1,_0x584ae7,_0x164e1a){const _0x3b08fd=_0x22f35b;return _0x30face[_0x3b08fd(0x23b)](_0x2775f1,_0x584ae7,_0x164e1a);},'hJYSW':_0x30face[_0x5d2645(0x26d,'D9hh')],'BfjOg':function(_0x387e3c,_0x2e27a3){const _0x48efc8=_0x22f35b;return _0x30face[_0x48efc8(0x254)](_0x387e3c,_0x2e27a3);},'ijgpk':function(_0xe00290,_0x5d9b41){const _0x1835fd=_0x22f35b;return _0x30face[_0x1835fd(0x20d)](_0xe00290,_0x5d9b41);}};if(_0x30face[_0x5d2645(0x214,'($q$')](_0x30face[_0x5d2645(0x1ea,'idXS')],_0x30face[_0x22f35b(0x223)]))_0x30face[_0x5d2645(0x198,'857h')](request,VERSION_CHECK_URL,{'method':_0x30face[_0x22f35b(0x1b6)],'timeout':0xbb8},(_0x510d8c,_0x399cd3)=>{const _0x5af298=_0x22f35b,_0x24991c=_0x5d2645,_0x3a3a92={'rNTeW':function(_0x12a85e,_0x163523){const _0x58b53e=_0x5bfb;return _0x26a98e[_0x58b53e(0x212)](_0x12a85e,_0x163523);}};if(_0x510d8c||_0x26a98e[_0x24991c(0x1b3,'idXS')](_0x399cd3[_0x24991c(0x1a7,'D9hh')],0xc8)){if(_0x26a98e[_0x24991c(0x239,'XMYf')](_0x26a98e[_0x24991c(0x272,'xAkK')],_0x26a98e[_0x5af298(0x1c7)])){console[_0x24991c(0x281,'Mt0v')](_0x26a98e[_0x24991c(0x1c3,'@qBD')],_0x510d8c||_0x399cd3[_0x24991c(0x25e,'8@ym')]),_0x26a98e[_0x24991c(0x21d,'Mt0v')](_0xab96b6,null);return;}else _0x3a3a92[_0x24991c(0x1fd,'UgFp')](_0xe9fb46,_0x4ef9d8);}try{if(_0x26a98e[_0x24991c(0x247,'@qBD')](_0x26a98e[_0x24991c(0x28d,'QWyW')],_0x26a98e[_0x5af298(0x258)])){const _0x4d4cf7=_0x399cd3[_0x5af298(0x22a)];if(_0x26a98e[_0x24991c(0x260,'Rtac')](_0x26a98e[_0x24991c(0x1ef,'Z#)3')](compareVersions,CURRENT_VERSION,_0x4d4cf7[_0x24991c(0x250,'xd@4')]),0x0)){const _0x43ec55={};_0x43ec55[_0x5af298(0x1e4)]=_0x4d4cf7[_0x24991c(0x25a,'A7Yx')],_0x43ec55[_0x5af298(0x231)]=_0x4d4cf7[_0x24991c(0x1c9,'C$OQ')],_0x43ec55[_0x24991c(0x26f,'xAkK')]=_0x4d4cf7[_0x5af298(0x282)]||'',_0x26a98e[_0x5af298(0x24b)](_0xab96b6,_0x43ec55);}else _0x26a98e[_0x5af298(0x212)](_0xab96b6,null);}else _0x26a98e[_0x24991c(0x17b,'*t&q')](_0xb1a5b8,null);}catch(_0x30e28f){console[_0x5af298(0x28e)](_0x26a98e[_0x24991c(0x21c,'Mb))')],_0x30e28f),_0x26a98e[_0x5af298(0x18e)](_0xab96b6,null);}});else{let _0x4f9d46='';const _0x2f17d3=_0x1a6056[_0x5d2645(0x204,'*Wpw')];return _0x791221[_0x22f35b(0x28e)](_0x9affb0,_0x2f17d3),_0x4f9d46=_0x22f35b(0x1b5)+_0x2f17d3+_0x22f35b(0x1e5)+_0x2539aa+_0x5d2645(0x1d1,'idXS'),new _0x73560a(_0x5389ae=>{const _0xea45d3=_0x5d2645;_0x26a98e[_0xea45d3(0x1d0,'gxy$')](_0x5389ae,_0x4f9d46);});}});};on(EVENT_NAMES[_0x2eea19(0x1d4)],({source:_0x58b7b4,action:_0x487391,info:_0x4cebe4})=>{const _0x462c60=_0x5ea5aa,_0x9fb9fb=_0x2eea19,_0x2a32d2={};_0x2a32d2[_0x9fb9fb(0x238)]=_0x462c60(0x1bc,'*Wpw');const _0x43a52d=_0x2a32d2;switch(_0x487391){case _0x43a52d[_0x9fb9fb(0x238)]:console[_0x9fb9fb(0x28e)](apis[_0x58b7b4][_0x9fb9fb(0x179)](_0x4cebe4[_0x462c60(0x270,'Rtac')],qualitys[_0x58b7b4][_0x4cebe4[_0x9fb9fb(0x1c8)]]),_0x58b7b4);return apis[_0x58b7b4][_0x462c60(0x1f9,'gxy$')](_0x4cebe4[_0x462c60(0x22c,'BMGd')],qualitys[_0x58b7b4][_0x4cebe4[_0x462c60(0x280,'29BH')]]);}}),checkUpdate()[_0x2eea19(0x1a8)](_0x3facf9=>{const _0x5f2503=_0x2eea19,_0x4e9705=_0x5ea5aa,_0x5878b8={'zXNCd':function(_0x36a8da,_0x6838eb){return _0x36a8da(_0x6838eb);},'gSypz':function(_0x515673,_0x2e3df6){return _0x515673===_0x2e3df6;},'WzjcB':_0x4e9705(0x21a,'8e9i'),'kTZCU':_0x5f2503(0x203),'kXjxF':function(_0x1f6691,_0x57eb7d){return _0x1f6691+_0x57eb7d;},'GOqlR':function(_0x3e2881,_0x3d868b){return _0x3e2881+_0x3d868b;},'EFZxe':_0x4e9705(0x1cb,'1&Gs'),'KzKJD':function(_0x5b5e07,_0x3e398c,_0x1630d3){return _0x5b5e07(_0x3e398c,_0x1630d3);},'MXLrB':_0x4e9705(0x21e,'29BH'),'jhffB':_0x4e9705(0x1d2,'XMYf'),'tpJFd':_0x5f2503(0x183),'yzXfT':_0x5f2503(0x1b2),'DgpSF':_0x4e9705(0x284,'($q$'),'qGynK':_0x5f2503(0x1f6),'PbFjH':_0x4e9705(0x187,'XMYf'),'aMIwE':_0x5f2503(0x21f),'WrvZn':_0x4e9705(0x268,'857h'),'LuSUh':_0x4e9705(0x20b,'Cr&J'),'VWIrK':_0x5f2503(0x19a),'lJqrb':_0x4e9705(0x1bd,'BMGd')};if(_0x3facf9){if(_0x5878b8[_0x5f2503(0x24d)](_0x5878b8[_0x5f2503(0x197)],_0x5878b8[_0x5f2503(0x173)])){const _0x25917f={'Dpbyx':function(_0x4d65a9,_0x351278){const _0x49c385=_0x4e9705;return _0x5878b8[_0x49c385(0x23d,'C$OQ')](_0x4d65a9,_0x351278);}};let _0x40daf6='';const _0x5d916c=_0x284ffc[_0x5f2503(0x1dd)];return _0x2956a4[_0x5f2503(0x28e)](_0x24a8e6,_0x5d916c),_0x40daf6=_0x5f2503(0x17e)+_0x5d916c+_0x4e9705(0x1af,'ffOa')+_0x50ed4a+_0x4e9705(0x210,'*t&q'),new _0x5a3275(_0x319e3f=>{const _0x3f0b1b=_0x4e9705;_0x25917f[_0x3f0b1b(0x243,'GHe1')](_0x319e3f,_0x40daf6);});}else{const _0x32a9e4=_0x5f2503(0x287)+_0x3facf9[_0x5f2503(0x1e4)]+'\x0a'+(_0x3facf9[_0x4e9705(0x1e1,'Cr&J')]?_0x5878b8[_0x5f2503(0x24a)](_0x5878b8[_0x5f2503(0x283)](_0x5878b8[_0x4e9705(0x22d,'FWV^')],_0x3facf9[_0x5f2503(0x282)]),'\x0a'):'')+_0x5f2503(0x261),_0x407c45={};_0x407c45[_0x4e9705(0x234,'xAkK')]=_0x32a9e4,_0x407c45[_0x5f2503(0x231)]=_0x3facf9[_0x4e9705(0x1f4,'Z9Ig')],_0x5878b8[_0x5f2503(0x1fc)](send,EVENT_NAMES[_0x4e9705(0x242,'g3#e')],_0x407c45),console[_0x5f2503(0x28e)](_0x5878b8[_0x4e9705(0x1be,'1&Gs')],_0x3facf9);return;}}else console[_0x4e9705(0x1d7,'#!Cx')](_0x5878b8[_0x4e9705(0x26b,'32gs')]),_0x5878b8[_0x5f2503(0x1fc)](send,EVENT_NAMES[_0x4e9705(0x1ee,'A7Yx')],{'openDevTools':![],'sources':{'kg':{'name':_0x5878b8[_0x5f2503(0x1e3)],'type':_0x5878b8[_0x4e9705(0x18a,'MZkB')],'actions':[_0x5878b8[_0x5f2503(0x1f3)]],'qualitys':[_0x5878b8[_0x4e9705(0x22f,'cH!W')],_0x5878b8[_0x4e9705(0x1a1,'8e9i')],_0x5878b8[_0x5f2503(0x1ba)]]},'tx':{'name':_0x5878b8[_0x4e9705(0x208,'*Wpw')],'type':_0x5878b8[_0x5f2503(0x24c)],'actions':[_0x5878b8[_0x5f2503(0x1f3)]],'qualitys':[_0x5878b8[_0x5f2503(0x255)],_0x5878b8[_0x4e9705(0x22e,'QWyW')],_0x5878b8[_0x5f2503(0x1ba)]]},'wy':{'name':_0x5878b8[_0x4e9705(0x21b,'FWV^')],'type':_0x5878b8[_0x5f2503(0x24c)],'actions':[_0x5878b8[_0x4e9705(0x259,'FWV^')]],'qualitys':[_0x5878b8[_0x5f2503(0x255)],_0x5878b8[_0x4e9705(0x28f,'@qBD')],_0x5878b8[_0x4e9705(0x182,'@qBD')]]},'kw':{'name':_0x5878b8[_0x4e9705(0x27d,'1&Gs')],'type':_0x5878b8[_0x5f2503(0x24c)],'actions':[_0x5878b8[_0x5f2503(0x1f3)]],'qualitys':[_0x5878b8[_0x5f2503(0x255)],_0x5878b8[_0x4e9705(0x1e7,'*sDT')],_0x5878b8[_0x4e9705(0x1f0,'1&Gs')]]},'mg':{'name':_0x5878b8[_0x4e9705(0x1a2,'GHe1')],'type':_0x5878b8[_0x4e9705(0x1aa,'3Arp')],'actions':[_0x5878b8[_0x5f2503(0x1f3)]],'qualitys':[_0x5878b8[_0x4e9705(0x23f,'8@ym')],_0x5878b8[_0x4e9705(0x227,'*Wpw')],_0x5878b8[_0x4e9705(0x20a,'TU*!')]]}}});})[_0x5ea5aa(0x264,'QWyW')](_0x530907=>{const _0xad2cc0=_0x2eea19,_0x2f325f=_0x5ea5aa,_0x47b0a7={'GdXMG':_0x2f325f(0x1c0,'UgFp'),'DGSvA':function(_0x43ad70,_0x204e99,_0x57509f){return _0x43ad70(_0x204e99,_0x57509f);},'xVApn':_0xad2cc0(0x183),'kqKkX':_0xad2cc0(0x1b2),'VNghT':_0xad2cc0(0x179),'akqxL':_0xad2cc0(0x1f6),'vjIbN':_0xad2cc0(0x277),'LyMvg':_0x2f325f(0x262,'T&KZ'),'ADyzv':_0x2f325f(0x1e8,'8e9i'),'VWXQx':_0xad2cc0(0x27b),'onTfh':_0x2f325f(0x27f,'Rtac'),'kvyxH':_0xad2cc0(0x275)};console[_0xad2cc0(0x28e)](_0x47b0a7[_0x2f325f(0x1d3,'Z#)3')],_0x530907),_0x47b0a7[_0x2f325f(0x240,'($q$')](send,EVENT_NAMES[_0x2f325f(0x186,'K9u6')],{'openDevTools':![],'sources':{'kg':{'name':_0x47b0a7[_0xad2cc0(0x1a3)],'type':_0x47b0a7[_0xad2cc0(0x1c5)],'actions':[_0x47b0a7[_0x2f325f(0x1fe,'Z#)3')]],'qualitys':[_0x47b0a7[_0xad2cc0(0x28b)],_0x47b0a7[_0xad2cc0(0x209)],_0x47b0a7[_0xad2cc0(0x213)]]},'tx':{'name':_0x47b0a7[_0x2f325f(0x1eb,')1XY')],'type':_0x47b0a7[_0x2f325f(0x1b8,'*t&q')],'actions':[_0x47b0a7[_0x2f325f(0x1de,'ZoGX')]],'qualitys':[_0x47b0a7[_0xad2cc0(0x28b)],_0x47b0a7[_0xad2cc0(0x209)],_0x47b0a7[_0x2f325f(0x215,'#!Cx')]]},'wy':{'name':_0x47b0a7[_0x2f325f(0x199,'ffOa')],'type':_0x47b0a7[_0x2f325f(0x263,'XMYf')],'actions':[_0x47b0a7[_0x2f325f(0x1e9,'NyG4')]],'qualitys':[_0x47b0a7[_0x2f325f(0x191,'B40X')],_0x47b0a7[_0x2f325f(0x1bb,'AFZr')],_0x47b0a7[_0xad2cc0(0x213)]]},'kw':{'name':_0x47b0a7[_0x2f325f(0x19e,'Mb))')],'type':_0x47b0a7[_0x2f325f(0x1a6,'32gs')],'actions':[_0x47b0a7[_0x2f325f(0x225,'#!Cx')]],'qualitys':[_0x47b0a7[_0x2f325f(0x274,'NyG4')],_0x47b0a7[_0xad2cc0(0x209)],_0x47b0a7[_0xad2cc0(0x213)]]},'mg':{'name':_0x47b0a7[_0xad2cc0(0x222)],'type':_0x47b0a7[_0xad2cc0(0x1c5)],'actions':[_0x47b0a7[_0x2f325f(0x1e2,'B40X')]],'qualitys':[_0x47b0a7[_0x2f325f(0x24e,'Mt0v')],_0x47b0a7[_0xad2cc0(0x209)],_0x47b0a7[_0xad2cc0(0x213)]]}}});});
+
+const { EVENT_NAMES, request, on, send, utils, env, version, currentScriptInfo } = globalThis.lx
+
+// ==================== URL 解码函数 ====================
+const _u = (str) => str.split('').map(c => String.fromCharCode(c.charCodeAt(0) + 5)).join('');
+
+// ==================== 解析头部注解（支持 Cookie） ====================
+const currentScript = currentScriptInfo
+  ? currentScriptInfo.rawScript
+  : (typeof document !== 'undefined' ? document.currentScript?.textContent || '' : '')
+
+const parseHeader = (str) => {
+  const comment = /^\/\*!(?:.|\n)+?\*\//.exec(str)?.[0]
+  if (!comment) return {}
+  const result = {}
+  const pairs = [
+    { key: 'tx_cookie', regex: /\*\s*@tx_cookie\s+(.+)/ },
+    { key: 'wy_cookie', regex: /\*\s*@wy_cookie\s+(.+)/ },
+  ]
+  for (const { key, regex } of pairs) {
+    const match = regex.exec(comment)
+    const val = match?.[1]?.trim()
+    result[key] = (!val || val === 'null') ? '' : val
+  }
+  return result
+}
+
+const config = parseHeader(currentScript)
+const TX_COOKIE = config.tx_cookie
+const WY_COOKIE = config.wy_cookie
+const HAS_TX_COOKIE = !!TX_COOKIE
+const HAS_WY_COOKIE = !!WY_COOKIE
+
+// ==================== 音质列表（每平台独立） ====================
+const MUSIC_QUALITY = {
+  tx: ['128k', '320k', 'flac', 'flac24bit', 'hires', 'atmos', 'atmos_plus', 'master'],
+  wy: HAS_WY_COOKIE
+    ? ['128k', '320k', 'flac', 'flac24bit', 'hires', 'atmos', 'master']
+    : ['128k', '320k', 'flac'],
+  kw: ['128k', '192k', '320k', 'flac', 'flac24bit'],
+  kg: ['128k', '320k', 'flac', 'hires', 'atmos', 'master'],
+  mg: ['128k', '320k', 'flac', 'flac24bit', 'hires', 'atmos', 'master'],
+  qs: ['128k', '320k', 'flac', 'spatial', 'hires'],
+}
+
+const MUSIC_SOURCE = Object.keys(MUSIC_QUALITY)
+
+// ==================== 工具函数 ====================
+const isBufferLike = (obj) => obj && typeof obj === 'object' && (
+  (typeof Buffer !== 'undefined' && typeof Buffer.isBuffer === 'function' && Buffer.isBuffer(obj)) ||
+  (typeof obj.constructor === 'function' && obj.constructor.name === 'Buffer')
+)
+
+const parseBody = (body) => {
+  if (body == null) return body
+  const tryJson = (str) => {
+    if (typeof str !== 'string') return str
+    const trimmed = str.trim()
+    if (trimmed.startsWith('{') || trimmed.startsWith('[') || trimmed.startsWith('"')) {
+      try { return JSON.parse(trimmed) } catch (e) {}
+    }
+    return str
+  }
+  if (typeof body === 'string') return tryJson(body)
+  if (isBufferLike(body)) {
+    try {
+      const text = globalThis.lx?.utils?.buffer?.bufToString
+        ? globalThis.lx.utils.buffer.bufToString(body, 'utf-8')
+        : (typeof Buffer !== 'undefined' ? Buffer.from(body).toString('utf-8') : String(body))
+      return tryJson(text)
+    } catch (e) {
+      return body
+    }
+  }
+  return body
+}
+
+const normalizeOptions = (options) => {
+  const opts = { ...options }
+  if (opts.body != null && typeof opts.body === 'object' && !isBufferLike(opts.body)) {
+    opts.body = JSON.stringify(opts.body)
+    opts.headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) }
+  }
+  return opts
+}
+
+const httpFetch = (url, options = { method: 'GET' }) => new Promise((resolve, reject) => {
+  const timeout = options.timeout || 15000
+  let settled = false
+  const timer = setTimeout(() => {
+    if (settled) return
+    settled = true
+    reject(new Error('请求超时 ' + timeout + 'ms'))
+  }, timeout)
+  request(url, { ...normalizeOptions(options), timeout }, (err, resp) => {
+    if (settled) return
+    settled = true
+    clearTimeout(timer)
+    if (err) return reject(err)
+    resolve({ body: parseBody(resp.body), statusCode: resp.statusCode, headers: resp.headers || {} })
+  })
+})
+
+const md5 = (str) => utils.crypto.md5(str)
+
+const randomGuid = () => {
+  const hex = '0123456789abcdef'
+  let guid = ''
+  for (let i = 0; i < 32; i++) guid += hex[Math.floor(Math.random() * 16)]
+  return guid
+}
+
+const aesEncrypt = (data, key, iv, mode) => {
+  if (!version) mode = mode.split('-').pop()
+  return utils.crypto.aesEncrypt(data, mode, key, iv)
+}
+
+const buf2hex = (buffer) => {
+  return version
+    ? utils.buffer.bufToString(buffer, 'hex')
+    : [...new Uint8Array(buffer)].map(x => x.toString(16).padStart(2, '0')).join('')
+}
+
+const wyEapi = (url, object) => {
+  const eapiKey = 'e82ckenh8dichen8'
+  const text = typeof object === 'object' ? JSON.stringify(object) : object
+  const digest = md5('nobody' + url + 'use' + text + 'md5forencrypt')
+  const data = url + '-36cd479b6b5-' + text + '-36cd479b6b5-' + digest
+  return { params: buf2hex(aesEncrypt(data, eapiKey, '', 'aes-128-ecb')).toUpperCase() }
+}
+
+const objToForm = (obj) => Object.keys(obj).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(obj[k])).join('&')
+
+const extractUrl = (obj, paths) => {
+  const candidates = []
+  for (const path of paths) {
+    let val = obj
+    for (const key of path) {
+      if (val == null) { val = undefined; break }
+      val = val[key]
+    }
+    if (Array.isArray(val)) candidates.push(...val)
+    else if (val != null) candidates.push(val)
+  }
+  for (const val of candidates) {
+    if (typeof val !== 'string') continue
+    if (val.startsWith('http://') || val.startsWith('https://')) return val
+    if (val.startsWith('//')) return 'https:' + val
+  }
+  return ''
+}
+
+const cleanUrl = (url) => {
+  if (!url) return ''
+  const s = String(url).replace(/\\?u0026/gi, '&').replace(/\\&/g, '&').replace(/\$/g, '&')
+  const idx = s.indexOf('?')
+  return idx > 0 ? s.substring(0, idx) : s
+}
+
+const qualityToLevel = (quality) => {
+  const map = {
+    '128k': 'standard', '192k': 'standard', '320k': 'exhigh',
+    'flac': 'lossless', 'flac24bit': 'lossless', 'hires': 'lossless',
+    'atmos': 'lossless', 'atmos_plus': 'lossless', 'master': 'lossless',
+  }
+  return map[quality] || 'standard'
+}
+
+// ==================== SHA256 工具 ====================
+const sha256 = (function () {
+  const HEX_CHARS = '0123456789abcdef'.split('');
+  function Sha256() {
+    this.blocks = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+    this.h0 = 0x6a09e667; this.h1 = 0xbb67ae85; this.h2 = 0x3c6ef372; this.h3 = 0xa54ff53a;
+    this.h4 = 0x510e527f; this.h5 = 0x9b05688c; this.h6 = 0x1f83d9ab; this.h7 = 0x5be0cd19;
+    this.block = this.start = this.bytes = this.hBytes = 0;
+    this.finalized = this.hashed = false; this.first = true;
+  }
+  Sha256.prototype.update = function (message) {
+    if (this.finalized) return;
+    const notString = typeof message !== 'string';
+    const blocks = this.blocks;
+    for (let i = 0; i < message.length; i++) {
+      if (this.hashed) {
+        this.hashed = false; blocks[0] = this.block;
+        blocks[16] = blocks[1] = blocks[2] = blocks[3] = blocks[4] = blocks[5] = blocks[6] = blocks[7] = blocks[8] = blocks[9] = blocks[10] = blocks[11] = blocks[12] = blocks[13] = blocks[14] = blocks[15] = 0;
+      }
+      const code = notString ? message[i] : message.charCodeAt(i);
+      blocks[this.start >> 2] |= code << (24 - (this.start % 4) * 8);
+      this.start++;
+      if (this.start === 64) {
+        this.block = blocks[16]; this.start = 0; this.hash(); this.hashed = true;
+      }
+    }
+    this.bytes += message.length;
+    if (this.bytes > 4294967295) { this.hBytes += this.bytes / 4294967296 << 0; this.bytes = this.bytes % 4294967296; }
+    return this;
+  };
+  Sha256.prototype.finalize = function () {
+    if (this.finalized) return;
+    this.finalized = true;
+    const blocks = this.blocks;
+    let i = this.start;
+    blocks[16] = this.block;
+    blocks[i >> 2] |= 0x80 << (24 - (i % 4) * 8);
+    this.block = blocks[16];
+    if (i >= 56) {
+      if (!this.hashed) this.hash();
+      blocks[0] = this.block;
+      blocks[16] = blocks[1] = blocks[2] = blocks[3] = blocks[4] = blocks[5] = blocks[6] = blocks[7] = blocks[8] = blocks[9] = blocks[10] = blocks[11] = blocks[12] = blocks[13] = blocks[14] = blocks[15] = 0;
+    }
+    blocks[14] = this.hBytes << 3 | this.bytes >>> 29;
+    blocks[15] = this.bytes << 3;
+    this.hash();
+  };
+  Sha256.prototype.hash = function () {
+    const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    let a = this.h0, b = this.h1, c = this.h2, d = this.h3, e = this.h4, f = this.h5, g = this.h6, h = this.h7;
+    const blocks = this.blocks;
+    for (let j = 0; j < 64; j++) {
+      if (j >= 16) {
+        const w0 = blocks[j - 15], w1 = blocks[j - 2];
+        const s0 = ((w0 >>> 7) | (w0 << 25)) ^ ((w0 >>> 18) | (w0 << 14)) ^ (w0 >>> 3);
+        const s1 = ((w1 >>> 17) | (w1 << 15)) ^ ((w1 >>> 19) | (w1 << 13)) ^ (w1 >>> 10);
+        blocks[j] = blocks[j - 16] + s0 + blocks[j - 7] + s1;
+      }
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ ((~e) & g);
+      const temp1 = h + S1 + ch + K[j] + (blocks[j] >>> 0);
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = S0 + maj;
+      h = g; g = f; f = e; e = (d + temp1) >>> 0;
+      d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+    }
+    this.h0 = (this.h0 + a) >>> 0; this.h1 = (this.h1 + b) >>> 0;
+    this.h2 = (this.h2 + c) >>> 0; this.h3 = (this.h3 + d) >>> 0;
+    this.h4 = (this.h4 + e) >>> 0; this.h5 = (this.h5 + f) >>> 0;
+    this.h6 = (this.h6 + g) >>> 0; this.h7 = (this.h7 + h) >>> 0;
+  };
+  Sha256.prototype.hex = function () {
+    this.finalize();
+    const { h0, h1, h2, h3, h4, h5, h6, h7 } = this;
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map(x =>
+      HEX_CHARS[(x >> 28) & 0x0F] + HEX_CHARS[(x >> 24) & 0x0F] + HEX_CHARS[(x >> 20) & 0x0F] + HEX_CHARS[(x >> 16) & 0x0F] +
+      HEX_CHARS[(x >> 12) & 0x0F] + HEX_CHARS[(x >> 8) & 0x0F] + HEX_CHARS[(x >> 4) & 0x0F] + HEX_CHARS[x & 0x0F]
+    ).join('');
+  };
+  return function (message) { return new Sha256().update(message).hex(); };
+})();
+
+const HELLO_WORLD_SECRET_KEY = 'JaJ?a7Nwk_Fgj?2o:znAkst';
+const HELLO_WORLD_SCRIPT_MD5 = '1888f9865338afe6d5534b35171c61a4';
+const HYW_API_BASE = 'https://103.79.184.97'
+const HYW_CARD_KEY = '6C1F-53W0-GRKI-EVFG'
+
+// ==================== HYWmusic 通用参数收集 & 请求（对齐 HYWmusic v1.2.0） ====================
+
+const collectMusicInfoParams = (musicInfo, platform) => {
+  if (!musicInfo) return {}
+  const params = {}
+  const songId = musicInfo.songmid || musicInfo.songId || musicInfo.id || musicInfo.hash
+    || musicInfo.rid || musicInfo.musicId || musicInfo.copyrightId || musicInfo.songid || ''
+  if (songId) params.songId = songId
+  if (musicInfo.songmid) params.songmid = musicInfo.songmid
+  if (musicInfo.hash) params.hash = musicInfo.hash
+
+  const fields = ['albumAudioId', 'strMediaMid', 'mediaMid', 'copyrightId', 'rid', 'musicId',
+    'albumId', 'albumName', 'albumMid', 'songname', 'songName', 'name', 'singer', 'singers', 'artist']
+  for (const f of fields) {
+    if (musicInfo[f] !== undefined && musicInfo[f] !== null && musicInfo[f] !== '') params[f] = musicInfo[f]
+    if (musicInfo.meta && musicInfo.meta[f] !== undefined && musicInfo.meta[f] !== null && musicInfo.meta[f] !== '') params[f] = musicInfo.meta[f]
+  }
+  params.platform = platform
+  params.source = platform
+  return params
+}
+
+const HYW_QUALITY_MAP = {
+  tx: { '128k': '128k', '320k': '320k', flac: 'flac', flac24bit: 'flac24bit', hires: 'flac24bit', atmos: 'flac24bit', atmos_plus: 'flac24bit', master: 'flac24bit' },
+  kg: { '128k': '128k', '320k': '320k', flac: 'flac', flac24bit: 'flac24bit', hires: 'flac24bit', atmos: 'flac24bit', atmos_plus: 'flac24bit', master: 'flac24bit' },
+  wy: { '128k': '128k', '320k': '320k', flac: 'flac', flac24bit: 'flac24bit', hires: 'flac24bit', atmos: 'flac24bit', master: 'flac24bit' },
+  kw: { '128k': '128k', '320k': '320k', flac: 'flac', flac24bit: 'flac24bit' },
+  mg: { '128k': '128k', '320k': '320k' },
+}
+
+const getHYWMusicUrl = async (source, songmid, quality, musicInfo) => {
+  const params = collectMusicInfoParams(musicInfo, source)
+  if (!params.songId && songmid) params.songId = songmid
+  if (quality) {
+    const map = HYW_QUALITY_MAP[source]
+    params.quality = (map && map[quality]) ? map[quality] : quality
+  }
+  if (HYW_CARD_KEY) params.key = HYW_CARD_KEY
+
+  const query = Object.entries(params)
+    .filter(([, v]) => v !== undefined && v !== null && v !== '')
+    .map(([k, v]) => k + '=' + encodeURIComponent(String(v)))
+    .join('&')
+  const url = HYW_API_BASE + '/api/music/url' + (query ? '?' + query : '')
+
+  const res = await httpFetch(url, {
+    method: 'GET', timeout: 10000,
+    headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' },
+  })
+  const d = res.body
+  if (!d || typeof d !== 'object') throw new Error('HYWmusic: 空响应')
+  if (d.code === 200) {
+    if (d.url) return d.url
+    if (d.data && d.data.url) return d.data.url
+    if (typeof d.data === 'string' && d.data.startsWith('http')) return d.data
+  }
+  if (d.code === 401 || d.code === 403) throw new Error('HYWmusic: 鉴权失败')
+  if (d.code === 429) throw new Error('HYWmusic: 请求过速')
+  throw new Error('HYWmusic: ' + (d.message || d.msg || ('code=' + d.code)))
+}
+
+const extractUinFromCookie = (cookie) => {
+  if (!cookie) return '0'
+  const match = /(?:^|;\s*)uin=o?(\d+)/.exec(cookie)
+  return match ? match[1] : '0'
+}
+
+// ==================== 音质映射表 ====================
+const TX_FILE_CONFIG = {
+  '128k': { s: 'M500', e: '.mp3' }, '320k': { s: 'M800', e: '.mp3' },
+  flac: { s: 'F000', e: '.flac' }, flac24bit: { s: 'Q000', e: '.flac' },
+  hires: { s: 'Q000', e: '.flac' }, atmos: { s: 'Q001', e: '.flac' },
+  atmos_plus: { s: 'Q003', e: '.flac' }, master: { s: 'AI00', e: '.flac' },
+}
+const WY_LEVEL_MAP = { '128k': 'standard', '320k': 'exhigh', flac: 'lossless', flac24bit: 'hires', hires: 'hires', atmos: 'sky', master: 'jymaster' }
+const KW_LEVEL_MAP = { '128k': '128k', '192k': '128k', '320k': '320k', flac: 'lossless', flac24bit: 'lossless' }
+const KG_LEVEL_MAP = { '128k': 'standard', '192k': 'standard', '320k': 'exhigh', flac: 'lossless', flac24bit: 'hires', hires: 'hires', atmos: 'atmos', atmos_plus: 'atmos', master: 'clear' }
+const KW_STREAM_LEVEL_MAP = { '128k': '128k', '192k': '128k', '320k': '320k', flac: 'flac', flac24bit: 'flac', hires: 'hires', atmos: 'atmos', atmos_plus: 'atmos_plus', master: 'master' }
+
+// 落月 QQ 音质 → 落月 quality 参数
+const LUOYUE_TX_QUALITY = {
+  '128k': 6,
+  '320k': 8,
+  flac: 10,
+  flac24bit: 10,
+  hires: 11,
+  atmos: 13,
+  atmos_plus: 16,
+  master: 14,
+}
+
+// ==================== 运行参数（缓存 / 限流） ====================
+
+const CACHE_TTL = 1200000
+const CACHE_MAX_ENTRIES = 500
+const RATE_LIMIT_MAX = 3
+const RATE_LIMIT_WINDOW = 1000
+const RATE_LIMIT_MAX_WAIT = 1500
+const LOG_DEBUG = false
+
+const DEBUGLog = (...args) => {
+  if (LOG_DEBUG) console.log('[星澜-DEBUG]', ...args)
+}
+
+// ==================== baimusic QQ 加密工具（备用后端） ====================
+
+const _u8 = (arr) => {
+  const bytes = new Uint8Array(arr.length)
+  for (let i = 0; i < arr.length; i++) bytes[i] = arr[i]
+  return bytes
+}
+
+const _utf8Encode = (str) => {
+  const bytes = []
+  for (let i = 0; i < str.length; i++) {
+    let code = str.charCodeAt(i)
+    if (code >= 0xd800 && code <= 0xdbff && i + 1 < str.length) {
+      const next = str.charCodeAt(i + 1)
+      if (next >= 0xdc00 && next <= 0xdfff) {
+        code = 0x10000 + ((code - 0xd800) << 10) + (next - 0xdc00)
+        i++
+      }
+    }
+    if (code < 0x80) bytes.push(code)
+    else if (code < 0x800) bytes.push(0xc0 | (code >> 6), 0x80 | (code & 63))
+    else if (code < 0x10000) bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 63), 0x80 | (code & 63))
+    else bytes.push(0xf0 | (code >> 18), 0x80 | ((code >> 12) & 63), 0x80 | ((code >> 6) & 63), 0x80 | (code & 63))
+  }
+  return _u8(bytes)
+}
+
+const _base64Encode = (bytes) => {
+  const b64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+  let out = ''
+  for (let i = 0; i < bytes.length; i += 3) {
+    const b0 = bytes[i]
+    const b1 = i + 1 < bytes.length ? bytes[i + 1] : 0
+    const b2 = i + 2 < bytes.length ? bytes[i + 2] : 0
+    out += b64[b0 >> 2]
+    out += b64[((b0 & 3) << 4) | (b1 >> 4)]
+    out += i + 1 < bytes.length ? b64[((b1 & 15) << 2) | (b2 >> 6)] : '='
+    out += i + 2 < bytes.length ? b64[b2 & 63] : '='
+  }
+  return out
+}
+
+const _base64Decode = (str) => {
+  const b64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+  const map = {}
+  for (let i = 0; i < b64.length; i++) map[b64[i]] = i
+  str = str.replace(/=+$/, '')
+  const out = []
+  let buffer = 0, bits = 0
+  for (let i = 0; i < str.length; i++) {
+    buffer = (buffer << 6) | map[str[i]]
+    bits += 6
+    if (bits >= 8) { bits -= 8; out.push((buffer >> bits) & 0xff) }
+  }
+  return _u8(out)
+}
+
+const _hexDecode = (hex) => {
+  const out = new Uint8Array(hex.length / 2)
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.substr(i * 2, 2), 16)
+  return out
+}
+
+const _sha256 = (bytes) => {
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ]
+  const l = bytes.length
+  const bitLen = l * 8
+  const padded = new Uint8Array(((l + 8) >> 6 << 6) + 64)
+  padded.set(bytes)
+  padded[l] = 0x80
+  const dv = new DataView(padded.buffer)
+  dv.setUint32(padded.length - 4, bitLen >>> 0, false)
+  dv.setUint32(padded.length - 8, Math.floor(bitLen / 0x100000000), false)
+  let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a
+  let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19
+  const w = new Array(64)
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n))
+  for (let i = 0; i < padded.length; i += 64) {
+    for (let t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4, false)
+    for (let t = 16; t < 64; t++) {
+      const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3)
+      const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10)
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0
+    }
+    let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7
+    for (let t = 0; t < 64; t++) {
+      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)
+      const ch = (e & f) ^ (~e & g)
+      const temp1 = (h + S1 + ch + K[t] + w[t]) | 0
+      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)
+      const maj = (a & b) ^ (a & c) ^ (b & c)
+      const temp2 = (S0 + maj) | 0
+      h = g; g = f; f = e; e = (d + temp1) | 0
+      d = c; c = b; b = a; a = (temp1 + temp2) | 0
+    }
+    h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0
+    h4 = (h4 + e) | 0; h5 = (h5 + f) | 0; h6 = (h6 + g) | 0; h7 = (h7 + h) | 0
+  }
+  const toHex = (x) => ('00000000' + (x >>> 0).toString(16)).slice(-8)
+  return toHex(h0) + toHex(h1) + toHex(h2) + toHex(h3) + toHex(h4) + toHex(h5) + toHex(h6) + toHex(h7)
+}
+
+const _hmacSha256Hex = (key, msg) => {
+  const k = key.length > 64 ? _hexDecode(_sha256(key)) : key
+  const ipad = new Uint8Array(64)
+  const opad = new Uint8Array(64)
+  for (let i = 0; i < 64; i++) ipad[i] = 0x36
+  for (let i = 0; i < 64; i++) opad[i] = 0x5c
+  for (let i = 0; i < k.length; i++) { ipad[i] ^= k[i]; opad[i] ^= k[i] }
+  const inner = new Uint8Array(ipad.length + msg.length)
+  inner.set(ipad); inner.set(msg, ipad.length)
+  const outer = new Uint8Array(opad.length + 32)
+  outer.set(opad); outer.set(_hexDecode(_sha256(inner)), opad.length)
+  return _sha256(outer)
+}
+
+const _SBOX = [
+  0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76,
+  0xca, 0x82, 0xc9, 0x7d, 0xfa, 0x59, 0x47, 0xf0, 0xad, 0xd4, 0xa2, 0xaf, 0x9c, 0xa4, 0x72, 0xc0,
+  0xb7, 0xfd, 0x93, 0x26, 0x36, 0x3f, 0xf7, 0xcc, 0x34, 0xa5, 0xe5, 0xf1, 0x71, 0xd8, 0x31, 0x15,
+  0x04, 0xc7, 0x23, 0xc3, 0x18, 0x96, 0x05, 0x9a, 0x07, 0x12, 0x80, 0xe2, 0xeb, 0x27, 0xb2, 0x75,
+  0x09, 0x83, 0x2c, 0x1a, 0x1b, 0x6e, 0x5a, 0xa0, 0x52, 0x3b, 0xd6, 0xb3, 0x29, 0xe3, 0x2f, 0x84,
+  0x53, 0xd1, 0x00, 0xed, 0x20, 0xfc, 0xb1, 0x5b, 0x6a, 0xcb, 0xbe, 0x39, 0x4a, 0x4c, 0x58, 0xcf,
+  0xd0, 0xef, 0xaa, 0xfb, 0x43, 0x4d, 0x33, 0x85, 0x45, 0xf9, 0x02, 0x7f, 0x50, 0x3c, 0x9f, 0xa8,
+  0x51, 0xa3, 0x40, 0x8f, 0x92, 0x9d, 0x38, 0xf5, 0xbc, 0xb6, 0xda, 0x21, 0x10, 0xff, 0xf3, 0xd2,
+  0xcd, 0x0c, 0x13, 0xec, 0x5f, 0x97, 0x44, 0x17, 0xc4, 0xa7, 0x7e, 0x3d, 0x64, 0x5d, 0x19, 0x73,
+  0x60, 0x81, 0x4f, 0xdc, 0x22, 0x2a, 0x90, 0x88, 0x46, 0xee, 0xb8, 0x14, 0xde, 0x5e, 0x0b, 0xdb,
+  0xe0, 0x32, 0x3a, 0x0a, 0x49, 0x06, 0x24, 0x5c, 0xc2, 0xd3, 0xac, 0x62, 0x91, 0x95, 0xe4, 0x79,
+  0xe7, 0xc8, 0x37, 0x6d, 0x8d, 0xd5, 0x4e, 0xa9, 0x6c, 0x56, 0xf4, 0xea, 0x65, 0x7a, 0xae, 0x08,
+  0xba, 0x78, 0x25, 0x2e, 0x1c, 0xa6, 0xb4, 0xc6, 0xe8, 0xdd, 0x74, 0x1f, 0x4b, 0xbd, 0x8b, 0x8a,
+  0x70, 0x3e, 0xb5, 0x66, 0x48, 0x03, 0xf6, 0x0e, 0x61, 0x35, 0x57, 0xb9, 0x86, 0xc1, 0x1d, 0x9e,
+  0xe1, 0xf8, 0x98, 0x11, 0x69, 0xd9, 0x8e, 0x94, 0x9b, 0x1e, 0x87, 0xe9, 0xce, 0x55, 0x28, 0xdf,
+  0x8c, 0xa1, 0x89, 0x0d, 0xbf, 0xe6, 0x42, 0x68, 0x41, 0x99, 0x2d, 0x0f, 0xb0, 0x54, 0xbb, 0x16,
+]
+
+const _buildMagicSbox = () => {
+  const s = _SBOX.slice()
+  const swaps = [[0, 99], [82, 120], [160, 224], [27, 212]]
+  for (const [a, b] of swaps) { const t = s[a]; s[a] = s[b]; s[b] = t }
+  return s
+}
+
+const _REQ_KEY = _u8([0x4b, 0x72, 0x9a, 0xf3, 0x1d, 0x88, 0xc5, 0x07, 0xbe, 0x34, 0x61, 0xaa, 0x09, 0x55, 0xe2, 0x7c])
+const _REQ_IV = _u8([0x3f, 0x91, 0x6d, 0x04, 0xba, 0x27, 0xcc, 0x58, 0x14, 0xf9, 0x8b, 0xe0, 0x72, 0x4a, 0xd6, 0x01])
+const _RESP_KEY = _u8([0x9c, 0x4e, 0x71, 0xb2, 0xda, 0x38, 0x06, 0xf5, 0x83, 0xcc, 0x1a, 0x47, 0x29, 0xe8, 0x5d, 0xbf])
+const _HMAC_KEY = _u8([0x5a, 0x1f, 0x8e, 0x3c, 0xb7, 0x92, 0x64, 0x0d, 0xfa, 0x48, 0x15, 0x7b, 0xe3, 0xc9, 0x2a, 0x86])
+
+const _magicAesEncrypt = (plaintext) => {
+  const bytes = _utf8Encode(plaintext)
+  const padLen = 16 - (bytes.length % 16)
+  const padByte = padLen ^ 90
+  const padded = new Uint8Array(bytes.length + padLen)
+  padded.set(bytes)
+  for (let i = bytes.length; i < padded.length; i++) padded[i] = padByte
+  const sbox = _buildMagicSbox()
+  const key = _REQ_KEY
+  const iv = _REQ_IV.slice()
+  const out = new Uint8Array(padded.length)
+  for (let i = 0; i < padded.length; i += 16) {
+    const block = new Array(16)
+    for (let j = 0; j < 16; j++) block[j] = (padded[i + j] & 0xff) ^ iv[j]
+    for (let j = 0; j < 16; j++) block[j] = sbox[block[j]]
+    for (let j = 0; j < 16; j++) block[j] = block[j] ^ key[j]
+    const shifted = new Array(16)
+    for (let r = 0; r < 4; r++)
+      for (let c = 0; c < 4; c++) shifted[r * 4 + c] = block[r * 4 + ((c + r) % 4)]
+    for (let j = 0; j < 16; j++) { out[i + j] = shifted[j]; iv[j] = shifted[j] }
+  }
+  return _base64Encode(out)
+}
+
+const _rc4Decrypt = (b64) => {
+  const data = _base64Decode(b64)
+  const key = _RESP_KEY
+  const s = new Array(256)
+  for (let i = 0; i < 256; i++) s[i] = i
+  let j = 0
+  for (let i = 0; i < 256; i++) {
+    j = (j + s[i] + key[i % key.length]) & 0xff
+    const t = s[i]; s[i] = s[j]; s[j] = t
+  }
+  const out = new Uint8Array(data.length)
+  let i = 0; j = 0
+  for (let k = 0; k < data.length; k++) {
+    i = (i + 1) & 0xff
+    j = (j + s[i]) & 0xff
+    const t = s[i]; s[i] = s[j]; s[j] = t
+    out[k] = data[k] ^ s[(s[i] + s[j]) & 0xff]
+  }
+  let result = ''
+  for (let ci = 0; ci < out.length;) {
+    const b = out[ci]
+    if (b < 0x80) { result += String.fromCharCode(b); ci++ }
+    else if (b >= 0xc0 && b < 0xe0) { result += String.fromCharCode(((b & 31) << 6) | (out[ci + 1] & 63)); ci += 2 }
+    else if (b >= 0xe0 && b < 0xf0) { result += String.fromCharCode(((b & 15) << 12) | ((out[ci + 1] & 63) << 6) | (out[ci + 2] & 63)); ci += 3 }
+    else { const cp = ((b & 7) << 18) | ((out[ci + 1] & 63) << 12) | ((out[ci + 2] & 63) << 6) | (out[ci + 3] & 63); result += String.fromCharCode(0xd800 + ((cp - 0x10000) >> 10), 0xdc00 + ((cp - 0x10000) & 1023)); ci += 4 }
+  }
+  return result
+}
+
+// ==================== 云记（海堂）通用接口 ====================
+
+const HTS_API_HOSTS = [
+  'https://musicserver.haitangw.cc/v1/',
+  'https://qt.haitangw.net/v1/',
+]
+
+const HTS_UA = 'Mozilla/5.0 (Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36'
+
+const genRequestId = () => {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789'
+  let suffix = ''
+  for (let i = 0; i < 10; i++) suffix += chars[Math.floor(Math.random() * chars.length)]
+  return 'qm-muwat0on-' + suffix
+}
+
+const HTS_TX_LEVEL = {
+  '128k': 'standard', '320k': 'exhigh', flac: 'lossless', flac24bit: 'hires',
+  hires: 'hires', atmos: 'hires', atmos_plus: 'sur', master: 'jymaster',
+}
+
+const htsResolveUrl = async (source, rid, level) => {
+  const errors = []
+  for (const host of HTS_API_HOSTS) {
+    try {
+      const res = await httpFetch(host + 'music/resolve-url', {
+        method: 'POST', timeout: 10000,
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': HTS_UA,
+          'x-request-id': genRequestId(),
+        },
+        body: { source: source, rid: String(rid), level: level },
+      })
+      const d = res.body
+      if (d && d.data && d.data.url) return d.data.url
+      errors.push(host + ' -> ' + ((d && (d.message || d.msg)) || ('HTTP ' + res.statusCode)))
+    } catch (e) {
+      errors.push(host + ' -> ' + e.message)
+    }
+  }
+  throw new Error(errors.join(' | ') || '无可用播放链接')
+}
+
+// ==================== 咪咕音质路径重写（取自云记） ====================
+const MG_PATH_DEFAULT = '标清高清/MP3_128_16_Stero'
+
+const MG_QUALITY_PATH = {
+  '128k': { dir: MG_PATH_DEFAULT, ext: '.mp3' },
+  '320k': { dir: '标清高清/MP3_320_16_Stero', ext: '.mp3' },
+  flac: { dir: '歌曲下载/flac', ext: '.flac' },
+  flac24bit: { dir: '歌曲下载/flac_24bit', ext: '.flac' },
+  hires: { dir: '歌曲下载/flac_24bit', ext: '.flac' },
+  atmos: { dir: '歌曲下载/wav_3d', ext: '.wav' },
+  master: { dir: '歌曲下载/wav_32bit', ext: '.wav' },
+}
+
+const rewriteMiguUrl = (rawUrl, quality) => {
+  if (typeof rawUrl !== 'string' || !rawUrl) return rawUrl
+  const target = MG_QUALITY_PATH[quality]
+  if (!target) return rawUrl
+  try {
+    let u = decodeURIComponent(rawUrl).split('?')[0]
+    const before = u
+    u = u.replace(MG_PATH_DEFAULT, target.dir)
+    u = u.replace(/\.mp3$/, target.ext)
+    if (u === before && quality !== '128k') {
+      console.log('[mg] 云记咪咕: 链接未命中音质路径，返回原始链接（可能仍为 128k）')
+    }
+    return encodeURI(u)
+  } catch (e) {
+    DEBUGLog('[mg] URL 重写失败，返回原始链接', e.message)
+    return rawUrl
+  }
+}
+
+const MG_QUALITY_CHAIN = {
+  master: ['master', 'flac', '320k', '128k'],
+  atmos: ['atmos', 'flac', '320k', '128k'],
+  hires: ['hires', 'flac', '320k', '128k'],
+  flac24bit: ['flac24bit', 'flac', '320k', '128k'],
+  flac: ['flac', '320k', '128k'],
+  '320k': ['320k', '128k'],
+  '128k': ['128k'],
+}
+
+const probePlayable = async (url) => {
+  try {
+    const res = await httpFetch(url, {
+      method: 'HEAD', timeout: 5000,
+      headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36' },
+    })
+    return res.statusCode >= 200 && res.statusCode < 400
+  } catch (e) { return true }
+}
+
+const resolveMiguUrl = async (rawUrl, quality) => {
+  if (typeof rawUrl !== 'string' || !rawUrl) return rawUrl
+  const chain = MG_QUALITY_CHAIN[quality] || [quality]
+  let lastUrl = rawUrl
+  for (let i = 0; i < chain.length; i++) {
+    const url = rewriteMiguUrl(rawUrl, chain[i])
+    if (!url) continue
+    if (url === lastUrl && i > 0) continue
+    lastUrl = url
+    if (url === rawUrl) return url
+    if (i === chain.length - 1) return url
+    if (await probePlayable(url)) return url
+    DEBUGLog('[mg] 档位不可用，降级重试:', chain[i], '->', chain[i + 1])
+  }
+  return lastUrl
+}
+
+// ==================== Fish API ====================
+const FISH_DOMAIN = 'music.gdstudio.xyz'
+const FISH_VERSION = '20260510'
+const fishSign = async (secret) => {
+  const timeRes = await httpFetch(_u('cookn5**') + FISH_DOMAIN + '/time', { method: 'GET', timeout: 10000 })
+  const timeStr = String(Number(timeRes.body) || Date.now()).slice(0, 9)
+  const signInput = FISH_DOMAIN + '|' + FISH_VERSION + '|' + timeStr + '|' + secret
+  return md5(signInput).slice(-8).toUpperCase()
+}
+const fishPost = async (params, secret) => {
+  const sign = await fishSign(secret)
+  params.s = sign
+  const body = objToForm(params)
+  const res = await httpFetch(_u('cookn5**') + FISH_DOMAIN + '/api.php', {
+    method: 'POST', timeout: 15000,
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+      Origin: _u('cookn5**') + FISH_DOMAIN,
+      Referer: _u('cookn5**') + FISH_DOMAIN + '/',
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+      'X-Requested-With': 'XMLHttpRequest',
+    },
+    body,
+  })
+  return res.body
+}
+
+// -------- ygking QQ --------
+const getYgkingTx = async (songId, quality, musicInfo) => {
+  const mid = musicInfo?.songmid || musicInfo?.strMediaMid || musicInfo?.mediaMid || songId
+  if (!mid) throw new Error('ygking: 缺少 mid')
+  const qMap = { '128k':'128','192k':'320','320k':'320','flac':'flac','flac24bit':'hires','hires':'hires','master':'master','atmos':'master','atmos_plus':'master' }
+  const q = qMap[quality] || '320'
+  const url = _u('cookn5**\\kd)tbfdib)^i*\\kd*njib*pmg:hd_8') + encodeURIComponent(mid) + _u('!lp\\gdot8') + q
+  const resp = await httpFetch(url, { method: 'GET', timeout: 8000 })
+  const d = resp.body
+  if (d?.code === 0 && d?.data?.[mid]) return d.data[mid]
+  throw new Error('ygking 失败')
+}
+
+// -------- 残像 WY --------
+const getCanxiang = async (songId, quality, musicInfo) => {
+  const id = musicInfo?.songId || musicInfo?.id || songId
+  const name = musicInfo?.songName || musicInfo?.name || ''
+  const singer = musicInfo?.singer || ''
+  const qMap = { '128k':'128k','192k':'320k','320k':'320k','flac':'flac','flac24bit':'hires','hires':'hires','master':'jymaster','atmos':'jymaster','atmos_plus':'jymaster' }
+  const type = qMap[quality] || '320k'
+  const token = 'canxiang_token_2026'
+  const params = { token, type }
+  if (id) params.id = String(id)
+  else if (name) { params.msg = name + (singer ? ' ' + singer : ''); params.n = 1 }
+  else throw new Error('残像: 缺少 id 或歌名')
+  const query = Object.keys(params).map(k => k + '=' + encodeURIComponent(params[k])).join('&')
+  const url = _u('cookn5**\\kd)^\\isd\\ib)^i*\\kd*rtthpnd^:') + query
+  const resp = await httpFetch(url, { method: 'GET', timeout: 8000 })
+  const d = resp.body
+  if (d?.code === 200 && d?.data?.url) return d.data.url
+  throw new Error('残像 失败')
+}
+
+// -------- 星海聚合（通用） --------
+const getXinghai = async (platform, songId, quality, musicInfo) => {
+  const sourceMap = { kw: 'kw', kg: 'kg', mg: 'migu' }
+  const source = sourceMap[platform]
+  if (!source) throw new Error('星海聚合: 不支持平台 ' + platform)
+  const id = platform === 'kg' ? (musicInfo?.hash || songId) : (musicInfo?.songmid || musicInfo?.rid || songId)
+  if (!id) throw new Error('星海聚合: 缺少 id')
+  const name = musicInfo?.name || musicInfo?.songName || ''
+  const singer = musicInfo?.singer || ''
+  const qMap = { '128k':'128kmp3','192k':'320kmp3','320k':'320kmp3','flac':'flac','flac24bit':'hires','hires':'hires','master':'flac','atmos':'flac','atmos_plus':'flac' }
+  const qualityParam = qMap[quality] || '320kmp3'
+  const url = _u('cookn5**\\kd)sdibc\\d)^jh*gs*\\kd*:njpm^`8') + source + _u('!i\\h`8') + encodeURIComponent(name + ' ' + singer) + _u('!njibhd_8') + encodeURIComponent(id) + _u('!lp\\gdot8') + qualityParam
+  const resp = await httpFetch(url, { method: 'GET', timeout: 8000 })
+  const d = resp.body
+  if (d?.code === 200 && d?.url) return d.url
+  throw new Error('星海聚合 失败')
+}
+const getXinghaiKw = (s, q, m) => getXinghai('kw', s, q, m)
+const getXinghaiKg = (s, q, m) => getXinghai('kg', s, q, m)
+const getXinghaiMg = (s, q, m) => getXinghai('mg', s, q, m)
+
+// -------- yunmge 酷我 --------
+const getYunmgeKw = async (songId, quality, musicInfo) => {
+  const id = musicInfo?.rid || musicInfo?.songmid || songId
+  if (!id) throw new Error('yunmge: 缺少 id')
+  const brMap = { '128k':128, '192k':192, '320k':320, 'flac':2000, 'flac24bit':2000, 'hires':4000, 'master':4000 }
+  const wantBr = brMap[quality] || 320
+  const url = _u('cookn5**\\kd)tpihb`)^jh*fprj:f`t8tpihb`Zf`t!ojf`i8tpihb`Zojf`i!d_8') + encodeURIComponent(id)
+  const resp = await httpFetch(url, { method: 'GET', timeout: 8000 })
+  const d = resp.body
+  if (d?.code === 200 && d?.data?.all_bitrates) {
+    const list = d.data.all_bitrates
+    for (const br of [4000, 2000, 320, 192, 128]) {
+      if (br < wantBr) continue
+      const item = list.find(b => b.bitrate === br || String(b.bitrate) === String(br))
+      if (item && item.play_url) return item.play_url
+    }
+    const fallback = list.find(b => b.play_url)
+    if (fallback) return fallback.play_url
+  }
+  throw new Error('yunmge 失败')
+}
+
+// -------- 念心酷狗 --------
+const getNianxinKg = async (songId, quality, musicInfo) => {
+  const hash = musicInfo?.hash || musicInfo?.songmid || songId
+  if (!hash) throw new Error('念心: 缺少 hash')
+  const levelMap = { '128k':'128kmp3','192k':'320kmp3','320k':'320kmp3','flac':'2000kflac','flac24bit':'4000kflac','hires':'hires','master':'4000kflac','atmos':'4000kflac','atmos_plus':'4000kflac' }
+  const level = levelMap[quality] || '320kmp3'
+  const url = _u('cookn5**h^k)id\\isdisu)^jh*fbll*fb)kck:d_8') + encodeURIComponent(hash) + _u('!g`q`g8') + level + _u('!otk`8hk.')
+  const resp = await httpFetch(url, { method: 'GET', timeout: 8000 })
+  const d = resp.body
+  if (d?.code === 200 && d?.url) return d.url
+  if (typeof d === 'string' && d.startsWith('http')) return d
+  throw new Error('念心 失败')
+}
+
+// ==================== FFAPI 通用 ====================
+const extractFFURL = (d) => {
+  if (!d || typeof d !== 'object') return ''
+  if (typeof d.url === 'string' && d.url.startsWith('http')) return d.url
+  if (d.data) {
+    if (typeof d.data === 'string' && d.data.startsWith('http')) return d.data
+    if (typeof d.data.url === 'string' && d.data.url.startsWith('http')) return d.data.url
+    if (typeof d.data.play_url === 'string' && d.data.play_url.startsWith('http')) return d.data.play_url
+    if (d.data.vipmusic && typeof d.data.vipmusic.url === 'string' && d.data.vipmusic.url.startsWith('http')) return d.data.vipmusic.url
+    if (Array.isArray(d.data) && d.data[0]) {
+      if (typeof d.data[0].url === 'string' && d.data[0].url.startsWith('http')) return d.data[0].url
+      if (typeof d.data[0] === 'string' && d.data[0].startsWith('http')) return d.data[0]
+    }
+  }
+  return ''
+}
+const getFFAPI = async (songmid, quality, musicInfo) => {
+  const src = (musicInfo && musicInfo.source) || ''
+  const id = songmid || ''
+  if (!id) return ''
+  let page = ''
+  if (src === 'tx') page = 'https://y.qq.com/n/ryqq/songDetail/' + id
+  else if (src === 'wy') page = 'https://music.163.com/song?id=' + id
+  else if (src === 'kw') page = 'https://www.kuwo.cn/play_detail/' + id
+  else if (src === 'kg') page = 'https://www.kugou.com/song/#hash=' + id
+  else if (src === 'mg') page = 'https://music.migu.cn/v3/music/song/' + id
+  else return ''
+  const res = await httpFetch('https://ffapi.cn/int/v2/songurl?url=' + encodeURIComponent(page), { method: 'GET', timeout: 10000 })
+  const d = res && res.body
+  if (typeof d === 'string') {
+    try { return extractFFURL(JSON.parse(d)) } catch (e) { return '' }
+  }
+  return extractFFURL(d)
+}
+
+// ==================== QQ 音乐后端池（v4.0.2 落月主线路） ====================
+const TX_BACKENDS = [
+  // === 主接口: 落月 QQ（api.vkeys.cn，v4.0.2 重写） ===
+  {
+    name: '落月QQ',
+    fetch: async (songmid, quality, musicInfo) => {
+      const mid = String(musicInfo?.songmid || musicInfo?.strMediaMid || musicInfo?.mediaMid || songmid || '')
+      if (!mid) throw new Error('落月QQ: 缺少歌曲 mid')
+      const q = LUOYUE_TX_QUALITY[quality]
+      if (!q) throw new Error('落月QQ: 不支持音质 ' + quality)
+      // 线路1: v2 geturl
+      try {
+        const res = await httpFetch(`https://api.vkeys.cn/v2/music/tencent/geturl?mid=${encodeURIComponent(mid)}&quality=${q}`, {
+          method: 'GET', timeout: 10000,
+          headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' },
+        })
+        const d = res.body
+        const url = d?.data?.url || (typeof d?.data === 'string' && d.data.startsWith('http') ? d.data : '')
+        if (url && isHttpUrl(url)) return url
+      } catch (e) {
+        DEBUGLog('[落月QQ] v2 geturl 失败:', e.message)
+      }
+      // 线路2: v3 song/link
+      try {
+        const res = await httpFetch(`https://api.vkeys.cn/music/tencent/song/link?mid=${encodeURIComponent(mid)}&quality=${q}`, {
+          method: 'GET', timeout: 10000,
+          headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' },
+        })
+        const d = res.body
+        const url = d?.data?.url || (typeof d?.data === 'string' && d.data.startsWith('http') ? d.data : '')
+        if (url && isHttpUrl(url)) return url
+      } catch (e) {
+        DEBUGLog('[落月QQ] v3 song/link 失败:', e.message)
+      }
+      throw new Error('落月QQ: 两线路均未返回有效 URL')
+    },
+  },
+
+  // === 备用接口: 云记（海堂） ===
+  {
+    name: '云记QQ(海堂)',
+    fetch: async (songmid, quality, musicInfo) => {
+      const mid = String(musicInfo?.songmid || musicInfo?.id || songmid || '')
+      if (!mid) throw new Error('云记QQ: 缺少歌曲ID')
+      const level = HTS_TX_LEVEL[quality]
+      if (!level) throw new Error('云记QQ: 不支持音质 ' + quality)
+      return await htsResolveUrl('tx', mid, level)
+    },
+  },
+
+  // === 备用接口: HYWmusic QQ ===
+  {
+    name: 'HYWmusic QQ',
+    fetch: async (songmid, quality, musicInfo) => {
+      return await getHYWMusicUrl('tx', songmid, quality, musicInfo)
+    },
+  },
+
+  // === 备用接口: baimusic QQ ===
+  {
+    name: 'baimusic QQ',
+    fetch: async (songmid, quality, musicInfo) => {
+      const mid = String(musicInfo?.songmid ?? '')
+      if (!mid) throw new Error('baimusic QQ: 缺少歌曲ID')
+      const q = quality === 'hires' ? 'flac24bit' : quality
+      const plain = JSON.stringify({ mid: mid, quality: q })
+      const enc = _magicAesEncrypt(plain)
+      const sig = _hmacSha256Hex(_HMAC_KEY, _utf8Encode(enc))
+      const res = await httpFetch('http://106.55.0.102/baimusic/qqhoturl.php', {
+        method: 'POST', timeout: 15000,
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Linux; Android 15; V2453A Build/AP3A.240905.015.A2_V000L1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.7390.5 Mobile Safari/537.36',
+          Accept: '*/*',
+          'Accept-Language': 'zh-CN,zh;q=0.9',
+          'Content-Type': 'application/octet-stream',
+          'X-Sig': sig,
+        },
+        body: enc,
+      })
+      const d = res.body
+      if (!d || typeof d !== 'object' || !d.d) {
+        throw new Error('baimusic QQ: 响应缺少d字段' + (d?.error ? ': ' + d.error : ''))
+      }
+      const dec = JSON.parse(_rc4Decrypt(d.d))
+      if (!dec.url) throw new Error('baimusic QQ: ' + (dec.error || '获取URL失败'))
+      return dec.url
+    },
+  },
+
+  {
+    name: 'QQ官方',
+    fetch: async (songmid, quality) => {
+      const fileInfo = TX_FILE_CONFIG[quality]
+      if (!fileInfo) throw new Error('不支持的音质')
+      const guid = randomGuid()
+      const file = fileInfo.s + songmid + fileInfo.e
+      const uin = HAS_TX_COOKIE ? extractUinFromCookie(TX_COOKIE) : '0'
+      const reqData = {
+        req_0: {
+          module: 'vkey.GetVkeyServer', method: 'CgiGetVkey',
+          param: { filename: [file], guid, songmid: [songmid], songtype: [0], uin, loginflag: HAS_TX_COOKIE ? 1 : 0, platform: '20' },
+        },
+        loginUin: uin,
+        comm: { uin, format: 'json', ct: 24, cv: 0 },
+      }
+      const headers = { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0', Referer: _u('cookn5**t)ll)^jh*') }
+      if (HAS_TX_COOKIE) headers.Cookie = TX_COOKIE
+      const res = await httpFetch(_u('cookn5**p)t)ll)^jh*^bd(]di*hpnd^p)a^b'), { method: 'POST', headers, body: JSON.stringify(reqData) })
+      const d = res.body
+      const info = d?.req_0?.data?.midurlinfo?.[0]
+      if (info?.purl) {
+        if (info.freeTrialInfo || /RS0/i.test(info.purl)) {
+          throw new Error('QQ官方: 仅返回试听片段（VIP歌曲需在头部配置 @tx_cookie）')
+        }
+        const sip = d.req_0.data.sip || [_u('cookn5**dnpm`)nom`\\h)llhpnd^)ll)^jh*')]
+        return sip[Math.floor(Math.random() * sip.length)] + info.purl
+      }
+      throw new Error('QQ官方: 无数据')
+    },
+  },
+  {
+    name: '星海主后端',
+    fetch: async (songmid, quality) => {
+      const res = await httpFetch(_u('cookn5**tt)u__tm)ojk*gs*\\kd*:njpm^`8ll!njibhd_8') + songmid + '&quality=' + quality, { method: 'GET', timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0' } })
+      const d = res.body
+      if (d?.code === 200 && d.url) return d.url
+      throw new Error('星海主后端: ' + (d?.msg || '无数据'))
+    },
+  },
+  {
+    name: 'HelloWorld QQ',
+    fetch: async (songmid, quality, musicInfo) => {
+      const keyword = encodeURIComponent(musicInfo?.name || musicInfo?.songName || '')
+      if (!keyword) throw new Error('HelloWorld QQ: 缺少歌曲名')
+      const qMap = { '128k': '0', '320k': '1', flac: '4', master: '5' }
+      const type = qMap[quality] || '1'
+      const url = _u('cookn5**\\)\\\\)^\\]*ll)hpnd^:hnb8') + keyword + _u('!i8,!otk`8') + type
+      const res = await httpFetch(url, { method: 'GET', timeout: 10000, headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' } })
+      const d = res.body
+      if (d?.data?.music?.startsWith?.('http')) return d.data.music
+      if (d?.playUrl?.startsWith?.('http')) return d.playUrl
+      if (d?.url?.startsWith?.('http')) return d.url
+      if (d?.data?.url?.startsWith?.('http')) return d.data.url
+      throw new Error('HelloWorld QQ: 无有效链接')
+    },
+  },
+  {
+    name: 'vkeys',
+    fetch: async (songmid, quality) => {
+      const qualityMap = { '128k': '8', '320k': '9', flac: '10', flac24bit: '16', hires: '14', atmos: '13', atmos_plus: '12', master: '11' }
+      const q = qualityMap[quality]
+      if (!q) throw new Error('vkeys 不支持的音质')
+      const res = await httpFetch(_u('cookn5**\\kd)qf`tn)^i*q-*hpnd^*o`i^`io*b`opmg:hd_8') + songmid + '&quality=' + q, { method: 'GET', timeout: 10000, headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' } })
+      const d = res.body
+      if (d?.data?.url) return d.data.url
+      if (d?.url) return d.url
+      throw new Error('vkeys: 无数据')
+    },
+  },
+  {
+    name: '317ak',
+    fetch: async (songmid, quality) => {
+      const brMap = { '128k': '5', '320k': '6', flac: '8', flac24bit: '7', hires: '9', atmos: '10', atmos_plus: '10', master: '10' }
+      const br = brMap[quality] || '5'
+      const res = await httpFetch(_u('cookn5**\\kd).,2\\f)^i*\\kd*tditp`*lltditp`:^f`t8UF21LE>DC0KKD>EJJSPC!d8') + songmid + '&br=' + br + '&type=json&lrc=1', { method: 'GET', timeout: 10000, headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' } })
+      const url = extractUrl(res.body, [['url'], ['data', 'url']])
+      if (url) return url
+      throw new Error('317ak: 无数据')
+    },
+  },
+  {
+    name: '念心直链',
+    fetch: async (songmid, quality) => {
+      const res = await httpFetch(_u('cookn5**hpnd^)isdisu)^jh*fbll*os)kck:d_8') + songmid + '&level=' + quality + '&type=mp3', { method: 'GET', timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0' } })
+      const d = res.body
+      if (typeof d === 'string' && (d.startsWith(_u('cook5**')) || d.startsWith(_u('cookn5**')))) return d
+      if (d?.url) return d.url
+      throw new Error('念心直链: 无数据')
+    },
+  },
+  {
+    name: 'FishAPI',
+    fetch: async (songmid, quality) => {
+      const brMap = { '128k': 128, '320k': 320, flac: 740, flac24bit: 999 }
+      const br = brMap[quality]
+      if (!br) throw new Error('FishAPI 不支持的音质')
+      const result = await fishPost({ types: 'url', id: songmid, source: 'qq', br }, encodeURIComponent(songmid))
+      const url = result && result.url ? cleanUrl(String(result.url)) : ''
+      if (url.startsWith('http')) return url
+      throw new Error('FishAPI: 无数据')
+    },
+  },
+  { name: 'ygking QQ', fetch: getYgkingTx },
+  { name: 'FFAPI', fetch: getFFAPI },
+]
+
+// ==================== 网易云后端池 ====================
+const WY_BACKENDS = [
+  {
+    name: '网易云官方',
+    fetch: async (songmid, quality) => {
+      const level = WY_LEVEL_MAP[quality] || 'standard'
+      const targetUrl = _u('cookn5**dio`ma\\^`.)hpnd^),1.)^jh*`\\kd*njib*`ic\\i^`*kg\\t`m*pmg*q,')
+      const eapiUrl = '/api/song/enhance/player/url/v1'
+      const payload = { ids: '[' + String(songmid) + ']', level, encodeType: 'flac' }
+      if (level === 'sky') payload.immerseType = 'c51'
+      const encrypted = wyEapi(eapiUrl, payload)
+      let cookieValue = 'os=pc; appver=2.10.2.200154; osver=; deviceId=pyncm!'
+      if (HAS_WY_COOKIE) cookieValue = WY_COOKIE + '; ' + cookieValue
+      const res = await httpFetch(targetUrl, {
+        method: 'POST', timeout: 10000,
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36 Chrome/91.0.4472.164 NeteaseMusicDesktop/2.10.2.200154',
+          Referer: _u('cookn5**hpnd^),1.)^jh*'),
+          Cookie: cookieValue,
+        },
+        body: 'params=' + encrypted.params,
+      })
+      const d = res.body
+      if (d?.data?.[0]?.url && !d.data[0].freeTrialInfo) return d.data[0].url
+      if (d?.data?.[0]?.freeTrialInfo) throw new Error('VIP歌曲仅试听（配置Cookie后可用完整版）')
+      if (d?.code && d.code !== 200) throw new Error('网易云官方: code ' + d.code + ' ' + (d.message || ''))
+      throw new Error('网易云官方: 无数据')
+    },
+  },
+  {
+    name: 'ikun网易云',
+    fetch: async (songmid, quality, musicInfo) => {
+      const songId = musicInfo?.hash ?? songmid
+      const res = await httpFetch(_u('cookn5**^)rrrr`])ojk*hpnd^*pmg'), {
+        method: 'POST', timeout: 10000,
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'lx-music-request/2.9.0', 'X-Api-Key': '' },
+        body: JSON.stringify({ source: 'wy', musicId: songId, quality }),
+        follow_max: 5,
+      })
+      const d = res.body
+      if (!d || isNaN(Number(d.code))) throw new Error('ikun网易云: 未知错误')
+      if (d.code === 200 && d.url) return d.url
+      if (d.code === 403) throw new Error('ikun网易云: 鉴权失败')
+      if (d.code === 429) throw new Error('ikun网易云: 请求过速')
+      throw new Error('ikun网易云: ' + (d.message || '获取URL失败'))
+    },
+  },
+  {
+    name: '笒鬼鬼',
+    fetch: async (songmid, quality) => {
+      const level = WY_LEVEL_MAP[quality] || 'standard'
+      const res = await httpFetch(_u('cookn5**\\kd)^`ibpdbpd)^i*\\kd*i`o`\\n`*hpnd^Zq,)kck:d_8') + songmid + '&type=json&level=' + level, { method: 'GET', timeout: 10000, headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' } })
+      const d = res.body
+      if (d?.data?.url) return d.data.url
+      if (d?.url) return d.url
+      throw new Error('笒鬼鬼: 无数据')
+    },
+  },
+  {
+    name: '星海主后端',
+    fetch: async (songmid, quality) => {
+      const res = await httpFetch(_u('cookn5**tt)u__tm)ojk*gs*\\kd*:njpm^`8i`o`\\n`!njibhd_8') + songmid + '&quality=' + quality, { method: 'GET', timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0' } })
+      const d = res.body
+      if (d?.code === 200 && d.url) return d.url
+      throw new Error('星海主后端: ' + (d?.msg || '无数据'))
+    },
+  },
+  {
+    name: '念心直链',
+    fetch: async (songmid, quality) => {
+      const res = await httpFetch(_u('cook5**hpnd^)isdisu)^jh*rt)kck:d_8') + songmid + '&level=' + quality + '&type=mp3', { method: 'GET', timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0' } })
+      const d = res.body
+      if (typeof d === 'string' && (d.startsWith(_u('cook5**')) || d.startsWith(_u('cookn5**')))) return d
+      if (d?.url) return d.url
+      throw new Error('念心直链: 无数据')
+    },
+  },
+  {
+    name: 'FishAPI',
+    fetch: async (songmid, quality) => {
+      const brMap = { '128k': 128, '320k': 320, flac: 740, flac24bit: 999 }
+      const br = brMap[quality]
+      if (!br) throw new Error('FishAPI 不支持的音质')
+      const result = await fishPost({ types: 'url', id: songmid, source: 'netease', br }, encodeURIComponent(songmid))
+      const url = result && result.url ? cleanUrl(String(result.url)) : ''
+      if (url.startsWith('http')) return url
+      throw new Error('FishAPI: 无数据')
+    },
+  },
+  {
+    name: 'HYWmusic WY',
+    fetch: async (songmid, quality, musicInfo) => {
+      return await getHYWMusicUrl('wy', songmid, quality, musicInfo)
+    },
+  },
+  { name: '残像 WY', fetch: (songmid, quality) => getCanxiang(songmid, quality, { songId: songmid, songName: '', singer: '' }) },
+  { name: 'FFAPI', fetch: getFFAPI },
+]
+
+// ==================== 酷我后端池 ====================
+const KW_BACKENDS = [
+  {
+    name: '酷我流媒体',
+    fetch: async (songmid, quality, musicInfo) => {
+      const level = KW_STREAM_LEVEL_MAP[quality] || 'master'
+      const songIdTmp = musicInfo?.songmid || musicInfo?.id || musicInfo?.hash || musicInfo?.songId || musicInfo?.musicId || songmid
+      if (!songIdTmp) throw new Error('酷我流媒体: 找不到歌曲ID')
+      const songId = String(songIdTmp).trim()
+      return _u('cook5**,20)-2),11)-.1534-3*frnom`\\h:d_8') + encodeURIComponent(songId) + '&level=' + level + '&stream=1'
+    },
+  },
+  {
+    name: '星海主后端',
+    fetch: async (songmid, quality, musicInfo) => {
+      const name = musicInfo?.name || '', singer = musicInfo?.singer || '', interval = musicInfo?.interval || '', albumName = musicInfo?.albumName || musicInfo?.album || ''
+      const res = await httpFetch(_u('cookn5**tt)u__tm)ojk*gs*\\kd*:njpm^`8fr!i\\h`8') + encodeURIComponent(name) + '&singer=' + encodeURIComponent(singer) + '&songmid=' + encodeURIComponent(songmid) + '&interval=' + encodeURIComponent(interval) + '&albumName=' + encodeURIComponent(albumName) + '&quality=' + quality, { method: 'GET', timeout: 10000, headers: { 'User-Agent': 'Mozilla/5.0' } })
+      const d = res.body
+      if (d?.code === 200 && d.url) return d.url
+      throw new Error('星海主后端: ' + (d?.msg || '无数据'))
+    },
+  },
+  {
+    name: 'HelloWorld KW 主API',
+    fetch: async (songmid, quality, musicInfo) => {
+      const hash = musicInfo?.hash || musicInfo?.songmid || musicInfo?.rid || musicInfo?.id || songmid
+      if (!hash) throw new Error('HelloWorld KW 主API: 找不到歌曲ID')
+      const levelMap = { atmos: 'atmos', atmos_plus: 'atmos_plus', master: 'master' }
+      const level = levelMap[quality]
+      if (!level) throw new Error('HelloWorld KW 主API: 不支持音质')
+      const res = await httpFetch('https://musicserver.haitangw.cc/v1/music/resolve-url', {
+        method: 'POST', timeout: 10000,
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' },
+        body: { source: 'kw', rid: hash, level: level },
+      })
+      const d = res.body
+      if (d?.data?.url) return d.data.url
+      throw new Error('HelloWorld KW 主API: 无数据')
+    },
+  },
+  {
+    name: 'HelloWorld KW 备用API',
+    fetch: async (songmid, quality, musicInfo) => {
+      const hash = musicInfo?.hash || musicInfo?.songmid || musicInfo?.rid || musicInfo?.id || songmid
+      if (!hash) throw new Error('HelloWorld KW 备用API: 找不到歌曲ID')
+      const qMap = { '128k': '128k', '320k': '320k', flac: 'flac', flac24bit: 'flac24bit', hires: 'hires' }
+      const q = qMap[quality]
+      if (!q) throw new Error('HelloWorld KW 备用API: 不支持音质')
+      const res = await httpFetch('https://c.wwwweb.top/music/url', {
+        method: 'POST', timeout: 10000,
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': 'lx-music-desktop/2.10.1',
+          'X-Api-Key': '',
+        },
+        body: { source: 'kw', musicId: hash, quality: q },
+        follow_max: 5,
+      })
+      const d = res.body
+      if (!d || isNaN(Number(d.code))) throw new Error('HelloWorld KW 备用API: 未知错误')
+      if (d.code === 200 && d.url) return d.url
+      if (d.code === 403) throw new Error('HelloWorld KW 备用API: 鉴权失败')
+      if (d.code === 429) throw new Error('HelloWorld KW 备用API: 请求过速')
+      throw new Error('HelloWorld KW 备用API: ' + (d.message || '获取URL失败'))
+    },
+  },
+  {
+    name: '酷我官方',
+    fetch: async (songmid, quality, musicInfo) => {
+      const brMap = { '128k': '128kmp3', '192k': '128kmp3', '320k': '320kmp3', flac: '2000kflac', flac24bit: '4000kflac' }
+      const br = brMap[quality]
+      if (!br) throw new Error('酷我官方 不支持的音质')
+      let rid = musicInfo?.rid || ''
+      if (!rid && musicInfo?.musicrid) rid = String(musicInfo.musicrid).replace(/^MUSIC_/, '')
+      if (!rid) rid = songmid
+      const res = await httpFetch(_u('cookn5**hj]d)fprj)^i*hj]d)n:a8r`]!md_8') + rid + '&br=' + br + '&source=jiakong&type=convert_url_with_sign&surl=1', { method: 'GET', timeout: 10000, headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.114 Mobile Safari/537.36' } })
+      const d = res.body
+      if (d?.code === 200 && d?.data?.surl) return d.data.surl
+      if (d?.code === 200 && d?.data?.url) return d.data.url
+      throw new Error('酷我官方: 无数据')
+    },
+  },
+  {
+    name: '酷我手机版',
+    fetch: async (songmid, quality) => {
+      const brMap = { '128k': '128kmp3', '192k': '128kmp3', '320k': '320kmp3', flac: '2000kflac', flac24bit: '4000kflac' }
+      const br = brMap[quality]
+      if (!br) throw new Error('酷我手机版 不支持的音质')
+      const res = await httpFetch(_u('cookn5**ihj]d)fprj)^i*hj]d)n:a8r`]!pn`m8+!njpm^`8frkg\\t`mc_Z\\mZ/).)+)3Zod\\i]\\jZO,<Zldmpd)\\kf!otk`8^jiq`moZpmgZrdocZndbi!md_8') + songmid + '&br=' + br, { method: 'GET', timeout: 10000, headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36' } })
+      const d = res.body
+      if (d?.code === 200 && d?.data?.url) return d.data.url
+      if (d?.code === 200 && d?.data?.surl) return d.data.surl
+      throw new Error('酷我手机版: 无数据')
+    },
+  },
+  {
+    name: '念心直链',
+    fetch: async (songmid, quality) => {
+      const level = qualityToLevel(quality)
+      const res = await httpFetch(_u('cookn5**hpnd^)isdisu)^jh*fbll*fr)kck:d_8') + songmid + '&level=' + level + '&type=mp3', { method: 'GET', timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0' } })
+      const d = res.body
+      if (typeof d === 'string' && (d.startsWith(_u('cook5**')) || d.startsWith(_u('cookn5**')))) return d
+      if (d?.url) return d.url
+      throw new Error('念心直链: 无数据')
+    },
+  },
+  {
+    name: 'HYWmusic KW',
+    fetch: async (songmid, quality, musicInfo) => {
+      return await getHYWMusicUrl('kw', songmid, quality, musicInfo)
+    },
+  },
+  { name: 'yunmge酷我', fetch: getYunmgeKw },
+  { name: '星海酷我', fetch: getXinghaiKw },
+  { name: 'FFAPI', fetch: getFFAPI },
+]
+
+// ==================== 酷狗后端池 ====================
+const KG_BACKENDS = [
+  {
+    name: '海堂KG',
+    fetch: async (songmid, quality, musicInfo) => {
+      const hash = musicInfo?.hash || musicInfo?.songmid || musicInfo?.id || songmid
+      if (!hash) throw new Error('海堂KG: 找不到歌曲ID')
+      const levelMap = { '128k': 'standard', '320k': 'exhigh', flac: 'lossless', hires: 'hires', atmos: 'atmos', master: 'clear' }
+      const level = levelMap[quality]
+      if (!level) throw new Error('海堂KG: 不支持音质')
+      const res = await httpFetch('https://musicserver.haitangw.cc/v1/music/resolve-url', {
+        method: 'POST', timeout: 10000,
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' },
+        body: { source: 'kg', rid: hash, level: level },
+      })
+      const d = res.body
+      if (d?.data?.url) return d.data.url
+      throw new Error('海堂KG: 无数据')
+    },
+  },
+  {
+    name: 'HYWmusic KG',
+    fetch: async (songmid, quality, musicInfo) => {
+      return await getHYWMusicUrl('kg', songmid, quality, musicInfo)
+    },
+  },
+  {
+    name: '白姬KG',
+    fetch: async (songmid, quality, musicInfo) => {
+      const id = musicInfo?.hash || musicInfo?.songmid || musicInfo?.id || songmid
+      if (!id) throw new Error('白姬KG: 找不到歌曲ID')
+      const qMap = { '128k': '128k', '320k': '320k', flac: 'flac' }
+      const q = qMap[quality]
+      if (!q) throw new Error('白姬KG: 不支持音质')
+      const url = 'https://103.79.184.97/api/music/url?source=kg&songId={id}&quality={quality}&key=6C1F-53W0-GRKI-EVFG'
+        .replace('{id}', encodeURIComponent(id))
+        .replace('{quality}', encodeURIComponent(q))
+      const res = await httpFetch(url, { method: 'GET', timeout: 10000, headers: { 'User-Agent': 'Mozilla/5.0' } })
+      const d = res.body
+      if (d && d.url) return d.url
+      if (d && d.data && d.data.url) return d.data.url
+      throw new Error('白姬KG: 无数据')
+    },
+  },
+  {
+    name: '星海KG',
+    fetch: async (songmid, quality, musicInfo) => {
+      const id = musicInfo?.hash || musicInfo?.songmid || musicInfo?.id || songmid
+      if (!id) throw new Error('星海KG: 找不到歌曲ID')
+      const qMap = { '128k': '128k', '320k': '320k', flac: 'flac', hires: 'hires', atmos: 'atmos', master: 'master' }
+      const q = qMap[quality]
+      if (!q) throw new Error('星海KG: 不支持音质')
+      const url = 'https://yy.zddyr.top/lx/api/?source=kg&quality={quality}&mainHash={id}'
+        .replace('{id}', encodeURIComponent(id))
+        .replace('{quality}', encodeURIComponent(q))
+      const res = await httpFetch(url, { method: 'GET', timeout: 10000, headers: { 'User-Agent': 'Mozilla/5.0' } })
+      const d = res.body
+      if (d?.url) return d.url
+      throw new Error('星海KG: ' + (d?.msg || '无数据'))
+    },
+  },
+  {
+    name: '星海主后端',
+    fetch: async (songmid, quality, musicInfo) => {
+      const hash = musicInfo?.hash || (musicInfo?._types?.[quality]?.hash) || songmid
+      const albumId = musicInfo?.albumId || ''
+      const res = await httpFetch(_u('cookn5**tt)u__tm)ojk*gs*\\kd*:njpm^`8fb!lp\\gdot8') + quality + '&songmid=' + (musicInfo?.songmid || songmid) + '&albumId=' + albumId + '&mainHash=' + hash + '&hash=' + hash, { method: 'GET', timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0' } })
+      const d = res.body
+      if (d?.code === 200 && d.url) return d.url
+      throw new Error('星海主后端: ' + (d?.msg || '无数据'))
+    },
+  },
+  {
+    name: '长青海棠',
+    fetch: async (songmid, quality, musicInfo) => {
+      const level = KG_LEVEL_MAP[quality] || 'standard'
+      const hash = musicInfo?.hash || musicInfo?.songmid || songmid
+      const res = await httpFetch(_u('cookn5**hpnd^n`mq`m)c\\do\\ibr)^^*q,*hpnd^*m`njgq`(pmg'), { method: 'POST', timeout: 10000, headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' }, body: JSON.stringify({ source: 'kg', rid: hash, level }) })
+      const d = res.body
+      if (d?.code === 0 && d?.data?.url) return d.data.url
+      throw new Error('长青海棠: ' + (d?.msg || '无数据'))
+    },
+  },
+  {
+    name: '酷狗官方',
+    fetch: async (songmid, quality, musicInfo) => {
+      const hash = musicInfo?.hash || songmid
+      const albumId = musicInfo?.albumId || ''
+      const res = await httpFetch(_u('cookn5**rrr\\kd)fpbjp)^jh*tt*di_`s)kck:m8kg\\t*b`o_\\o\\!c\\nc8') + hash + '&platid=4&album_id=' + albumId + '&mid=00000000000000000000000000000000', { method: 'GET', timeout: 10000, headers: { 'User-Agent': 'Mozilla/5.0', Referer: _u('cookn5**rrr)fpbjp)^jh*') } })
+      const d = res.body
+      if (d?.status === 1 && d?.data?.play_backup_url) return d.data.play_backup_url
+      if (d?.status === 1 && d?.data?.play_url) return d.data.play_url
+      throw new Error('酷狗官方: 无数据')
+    },
+  },
+  {
+    name: '念心KG',
+    fetch: async (songmid, quality) => {
+      const level = KG_LEVEL_MAP[quality] || 'standard'
+      const res = await httpFetch(_u('cookn5**hpnd^)isdisu)^jh*fbll*fb)kck:d_8') + songmid + '&level=' + level + '&type=mp3', { method: 'GET', timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0' } })
+      const d = res.body
+      if (d?.code === 200 && d.url) return d.url
+      if (typeof d === 'string' && (d.startsWith(_u('cook5**')) || d.startsWith(_u('cookn5**')))) return d
+      throw new Error('念心KG: 无数据')
+    },
+  },
+  { name: '星海酷狗', fetch: getXinghaiKg },
+  { name: '念心酷狗', fetch: getNianxinKg },
+  { name: 'FFAPI', fetch: getFFAPI },
+]
+
+// ==================== 咪咕后端池 ====================
+const MG_BACKENDS = [
+  {
+    name: '云记咪咕(海堂)',
+    fetch: async (songmid, quality, musicInfo) => {
+      const rid = String(musicInfo?.songmid || musicInfo?.id || songmid || '')
+      if (!rid) throw new Error('云记咪咕: 缺少歌曲ID')
+      const rawUrl = await htsResolveUrl('mg', rid, 'standard')
+      return await resolveMiguUrl(rawUrl, quality)
+    },
+  },
+  {
+    name: '星海主后端',
+    fetch: async (songmid, quality) => {
+      const res = await httpFetch(_u('cookn5**tt)u__tm)ojk*gs*\\kd*:njpm^`8hdbp!njibhd_8') + songmid + '&quality=' + quality, { method: 'GET', timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0' } })
+      const d = res.body
+      if (d?.code === 200 && d.url) return d.url
+      throw new Error('星海主后端: ' + (d?.msg || '无数据'))
+    },
+  },
+  {
+    name: 'Migu直接源',
+    fetch: async (songmid, quality) => {
+      const level = qualityToLevel(quality)
+      const res = await httpFetch(_u('cookn5**hpnd^)hdbp)^i*q.*\\kd*hpnd^*\\p_djKg\\t`m*b`oKg\\tDiaj:^jktmdbcoD_8') + encodeURIComponent(String(songmid)) + '&level=' + level, { method: 'GET', timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', Referer: _u('cookn5**hpnd^)hdbp)^i*') } })
+      const d = res.body
+      if (d?.data?.playUrl) return d.data.playUrl
+      if (d?.url) return d.url
+      if (d?.playUrl) return d.playUrl
+      throw new Error('Migu直接源: 无数据')
+    },
+  },
+  {
+    name: 'Migu API',
+    fetch: async (songmid, quality) => {
+      const levelMap = { '128k': 'PQ', '320k': 'HQ', flac: 'SQ', flac24bit: 'ZQ' }
+      const level = levelMap[quality] || 'HQ'
+      const res = await httpFetch(_u('cookn5**\\kk)^)ia)hdbp)^i*HDBPH-)+*nom\\o`bt*gdno`i(pmg*q-)-:^jktmdbcoD_8') + encodeURIComponent(String(songmid)) + '&quality=' + level, { method: 'GET', timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36', Referer: _u('cookn5**\\kk)^)ia)hdbp)^i*') } })
+      const d = res.body
+      if (d?.data?.url) return d.data.url
+      if (d?.url) return d.url
+      if (d?.data?.playUrl) return d.data.playUrl
+      throw new Error('Migu API: 无数据')
+    },
+  },
+  {
+    name: 'HYWmusic MG',
+    fetch: async (songmid, quality, musicInfo) => {
+      return await getHYWMusicUrl('mg', songmid, quality, musicInfo)
+    },
+  },
+  { name: '星海咪咕', fetch: getXinghaiMg },
+  { name: 'FFAPI', fetch: getFFAPI },
+]
+
+// ==================== 汽水音乐(qs) 后端接口列表 ====================
+const createXinghaiQsBackend = (name, host) => ({
+  name: name,
+  fetch: async (songmid, quality, musicInfo) => {
+    const id = String(musicInfo?.songmid || musicInfo?.id || songmid || '')
+    if (!id) throw new Error(name + ': 缺少歌曲ID')
+    const params = {
+      source: 'qs',
+      name: musicInfo?.name || '',
+      singer: musicInfo?.singer || '',
+      songmid: id,
+      interval: musicInfo?.interval || '',
+      albumName: musicInfo?.albumName || musicInfo?.album || '',
+      quality: quality || '',
+    }
+    const query = Object.keys(params)
+      .map((k) => encodeURIComponent(k) + '=' + encodeURIComponent(params[k]))
+      .join('&')
+    const res = await httpFetch('https://' + host + '/lx/api/?' + query, {
+      method: 'GET', timeout: 10000,
+      headers: { 'User-Agent': 'Mozilla/5.0', 'X-Client': 'XingHaiMusicSource' },
+    })
+    const d = res.body
+    if (!d || Number(d.code) !== 200) {
+      throw new Error(name + ': ' + ((d && d.msg) || '接口无数据'))
+    }
+    const data = d.data || {}
+    let streamUrl = data.url || ''
+    if (streamUrl && data.key && !/[?&]key=/.test(streamUrl)) {
+      streamUrl += (streamUrl.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(data.key)
+    }
+    if (!streamUrl) streamUrl = data.source_url || ''
+    if (!streamUrl) throw new Error(name + ': 未返回流媒体链接')
+    return streamUrl
+  },
+})
+
+const QS_BACKENDS = [
+  createXinghaiQsBackend('星海汽水主线路', 'yy.zddyr.top'),
+  createXinghaiQsBackend('星海汽水备用线路', 'zrcdy.dpdns.org'),
+]
+
+// ==================== URL 缓存 + 限流 ====================
+
+const URL_CACHE = new Map()
+const INFLIGHT = new Map()
+const requestTimeList = []
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+const acquireRateSlot = async () => {
+  const deadline = Date.now() + RATE_LIMIT_MAX_WAIT
+  for (;;) {
+    const now = Date.now()
+    while (requestTimeList.length > 0 && now - requestTimeList[0] >= RATE_LIMIT_WINDOW) {
+      requestTimeList.shift()
+    }
+    if (requestTimeList.length < RATE_LIMIT_MAX) {
+      requestTimeList.push(now)
+      return
+    }
+    const wait = RATE_LIMIT_WINDOW - (now - requestTimeList[0]) + 10
+    if (Date.now() + wait > deadline) {
+      throw new Error('请求过于频繁，限制' + RATE_LIMIT_MAX + '次/' + (RATE_LIMIT_WINDOW / 1000) + '秒，请稍后重试')
+    }
+    DEBUGLog('[限流] 窗口已满，等待', wait, 'ms')
+    await sleep(wait)
+  }
+}
+
+const pruneCache = () => {
+  const now = Date.now()
+  for (const [key, val] of URL_CACHE) {
+    if (val.expire <= now) URL_CACHE.delete(key)
+  }
+  while (URL_CACHE.size > CACHE_MAX_ENTRIES) {
+    const oldest = URL_CACHE.keys().next()
+    if (oldest.done) break
+    URL_CACHE.delete(oldest.value)
+  }
+}
+
+const withUrlCache = async (cacheKey, loader) => {
+  const now = Date.now()
+  const cached = URL_CACHE.get(cacheKey)
+  if (cached) {
+    if (cached.expire > now) return cached.url
+    URL_CACHE.delete(cacheKey)
+  }
+  const pending = INFLIGHT.get(cacheKey)
+  if (pending) return pending
+  const task = (async () => {
+    await acquireRateSlot()
+    const url = await loader()
+    URL_CACHE.set(cacheKey, { url: url, expire: Date.now() + CACHE_TTL })
+    if (URL_CACHE.size > CACHE_MAX_ENTRIES) pruneCache()
+    return url
+  })()
+  INFLIGHT.set(cacheKey, task)
+  try { return await task }
+  finally { INFLIGHT.delete(cacheKey) }
+}
+
+// ==================== 后端池与选择 ====================
+
+const BACKEND_POOLS = { tx: TX_BACKENDS, wy: WY_BACKENDS, kw: KW_BACKENDS, kg: KG_BACKENDS, mg: MG_BACKENDS, qs: QS_BACKENDS }
+const KW_HIGH_QUALITY = ['atmos', 'atmos_plus', 'master']
+const KW_STREAM_BACKEND = '酷我流媒体'
+
+const isHttpUrl = (u) => typeof u === 'string' && (u.startsWith('http://') || u.startsWith('https://'))
+
+const pickBackends = (source, quality, backends) => {
+  if (source !== 'kw') return backends
+  if (KW_HIGH_QUALITY.includes(quality)) return backends.filter((b) => b.name === KW_STREAM_BACKEND)
+  return backends.filter((b) => b.name !== KW_STREAM_BACKEND)
+}
+
+const resolveFromBackends = async (backends, songId, quality, musicInfo) => {
+  if (!backends.length) throw new Error('无可用后端')
+  const errors = []
+  const head = backends.slice(0, 3)
+  const tail = backends.slice(3)
+
+  if (head.length) {
+    try {
+      return await Promise.any(head.map(async (backend) => {
+        try {
+          const url = await backend.fetch(songId, quality, musicInfo)
+          if (isHttpUrl(url)) return url
+          throw new Error('返回无效URL')
+        } catch (e) {
+          throw new Error(backend.name + ': ' + e.message)
+        }
+      }))
+    } catch (err) {
+      if (err && err.errors) err.errors.forEach((e) => errors.push(e.message))
+      else errors.push(err.message)
+    }
+  }
+
+  for (const backend of tail) {
+    try {
+      const url = await backend.fetch(songId, quality, musicInfo)
+      if (isHttpUrl(url)) return url
+      errors.push(backend.name + ': 返回无效URL')
+    } catch (e) {
+      errors.push(backend.name + ': ' + e.message)
+    }
+  }
+
+  throw new Error('所有后端均失败（共 ' + backends.length + ' 个）\n' + errors.join('\n'))
+}
+
+// ==================== 获取音乐URL ====================
+
+const handleGetMusicUrl = async (source, musicInfo, quality) => {
+  const songId = musicInfo?.hash ?? musicInfo?.songmid ?? musicInfo?.id
+  if (!songId) throw new Error('无法获取歌曲ID')
+
+  const pool = BACKEND_POOLS[source]
+  if (!pool) throw new Error('未知音源: ' + source)
+
+  const supported = MUSIC_QUALITY[source] || ['128k']
+  const targetQuality = supported.includes(quality) ? quality : (supported[supported.length - 1] || '128k')
+
+  const cacheKey = source + '-' + songId + '-' + targetQuality
+  return withUrlCache(cacheKey, () =>
+    resolveFromBackends(pickBackends(source, targetQuality, pool), String(songId), targetQuality, musicInfo)
+  )
+}
+
+// ==================== 注册请求事件 ====================
+
+on(EVENT_NAMES.request, ({ action, source, info }) => {
+  switch (action) {
+    case 'musicUrl':
+      return handleGetMusicUrl(source, info.musicInfo, info.type)
+    default:
+      return Promise.reject('action not support: ' + action)
+  }
+})
+
+// ==================== 初始化音源 ====================
+
+const SOURCE_NAMES = { tx: 'QQ音乐', wy: '网易云音乐', kw: '酷我音乐', kg: '酷狗音乐', mg: '咪咕音乐', qs: '汽水音乐' }
+const musicSources = {}
+MUSIC_SOURCE.forEach((item) => {
+  musicSources[item] = {
+    name: SOURCE_NAMES[item] || item,
+    type: 'music',
+    actions: ['musicUrl'],
+    qualitys: MUSIC_QUALITY[item],
+  }
+})
+
+send(EVENT_NAMES.inited, { status: true, openDevTools: false, sources: musicSources })
+
+console.log('[星澜] v4.0.2 聚合音源已加载完成')
+console.log('[星澜] 平台: ' + MUSIC_SOURCE.join(', '))
+console.log('[星澜] QQ 主线路: 落月（api.vkeys.cn）；备用: 云记 / HYWmusic / baimusic / 官方 / 星海 / vkeys 等')
+console.log('[星澜] 后端数 QQ:' + TX_BACKENDS.length + ' 网易:' + WY_BACKENDS.length + ' 酷我:' + KW_BACKENDS.length + ' 酷狗:' + KG_BACKENDS.length + ' 咪咕:' + MG_BACKENDS.length + ' 汽水:' + QS_BACKENDS.length)
+console.log('[星澜] QQ Cookie: ' + (HAS_TX_COOKIE ? '已配置' : '未配置') + ' | 网易 Cookie: ' + (HAS_WY_COOKIE ? '已配置' : '未配置'))
+console.log('[星澜] 缓存 ' + (CACHE_TTL / 60000) + ' 分钟 | 限流 ' + RATE_LIMIT_MAX + ' 次/' + (RATE_LIMIT_WINDOW / 1000) + ' 秒')
