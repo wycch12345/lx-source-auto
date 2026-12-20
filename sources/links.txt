@@ -1,4 +1,4 @@
-更新时间: 2026-12-19 22:48 UTC
+更新时间: 2026-12-20 03:51 UTC
 
 野花:
   国内加速1(车机可用): https://gh-proxy.com/raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/flower.js
