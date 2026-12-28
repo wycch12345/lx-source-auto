@@ -1,4 +1,4 @@
-更新时间: 2026-12-28 04:58 UTC
+更新时间: 2026-12-28 18:38 UTC
 
 野花:
   国内加速1(车机可用): https://gh-proxy.com/raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/flower.js
@@ -194,3 +194,8 @@ Hei Music:
   国内加速1(车机可用): https://gh-proxy.com/raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/anhe_33.js
   国内加速2(备用): https://gh-proxy.com/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/anhe_33.js
   原始地址: https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/anhe_33.js
+
+监听页源34:
+  国内加速1(车机可用): https://gh-proxy.com/raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/anhe_34.js
+  国内加速2(备用): https://gh-proxy.com/https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/anhe_34.js
+  原始地址: https://raw.githubusercontent.com/wycch12345/lx-source-auto/main/sources/anhe_34.js
